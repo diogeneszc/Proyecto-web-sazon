@@ -21,8 +21,8 @@ export default function RecetaTarjeta({ receta = {} }) {
     receta.nombreReceta ?? receta.titulo ?? receta.nombre ?? receta.title ?? 'Receta sin título'
   const descripcion = receta.descripcion ?? receta.resumen ?? ''
   const imagenUrl =
-    receta.imagenPrincipal ??
     receta.imagenUrl ??
+    receta.imagenPrincipal ??
     receta.imagen ??
     receta.urlImagen ??
     receta.image ??

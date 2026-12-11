@@ -1,20 +1,16 @@
-import arepasDeChocloImg from '@/features/recetario/assets/arepas-de-choclo.jpg'
-import ajiacoSantaferenoImg from '@/features/recetario/assets/ajiaco-santafereno.jpg'
-import pataconesConHogaoImg from '@/features/recetario/assets/patacones-con-hogao.jpg'
-import arrozConCocoImg from '@/features/recetario/assets/arroz-con-coco.jpg'
-import empanadasDeCarneImg from '@/features/recetario/assets/empanadas-de-carne.jpg'
+const CLOUDINARY = 'https://res.cloudinary.com/koh1braz/image/upload/f_auto/q_auto'
 
 export const recetas = [
   {
     id: 1,
     nombreReceta: 'Arepas de choclo',
+    imagenUrl: `${CLOUDINARY}/Arepa-Chocolo.jpg`,
+    imagen: `${CLOUDINARY}/Arepa-Chocolo.jpg`,
     descripcion: 'Arepas dulces de maíz tierno, doradas y servidas con queso.',
-    imagenPrincipal: arepasDeChocloImg,
     tiempoPreparacion: 15,
     tiempoCoccion: 20,
     porciones: 4,
     dificultad: 'facil',
-    momentoDia: 'desayuno',
     estado: 'publicada',
     ingredientes: [
       {
@@ -48,13 +44,13 @@ export const recetas = [
   {
     id: 2,
     nombreReceta: 'Ajiaco santafereño',
+    imagenUrl: `${CLOUDINARY}/ajiaco.jpg`,
+    imagen: `${CLOUDINARY}/ajiaco.jpg`,
     descripcion: 'Sopa tradicional de pollo, papas y guascas, acompañada de crema y alcaparras.',
-    imagenPrincipal: ajiacoSantaferenoImg,
     tiempoPreparacion: 25,
     tiempoCoccion: 70,
     porciones: 6,
     dificultad: 'media',
-    momentoDia: 'almuerzo',
     estado: 'publicada',
     pasos: [
       { numeroPaso: 1, descripcion: 'Cocina las pechugas de pollo con cebolla larga, ajo y mazorcas en agua con sal.' },
@@ -65,13 +61,13 @@ export const recetas = [
   {
     id: 3,
     nombreReceta: 'Patacones con hogao',
+    imagenUrl: `${CLOUDINARY}/paracon-hogao.jpg`,
+    imagen: `${CLOUDINARY}/paracon-hogao.jpg`,
     descripcion: 'Patacones crujientes acompañados de hogao casero.',
-    imagenPrincipal: pataconesConHogaoImg,
     tiempoPreparacion: 15,
     tiempoCoccion: 20,
     porciones: 4,
     dificultad: 'facil',
-    momentoDia: 'snack',
     estado: 'publicada',
     pasos: [
       { numeroPaso: 1, descripcion: 'Corta el plátano verde en trozos gruesos y fríelos a fuego medio hasta que se ablanden.' },
@@ -82,13 +78,13 @@ export const recetas = [
   {
     id: 4,
     nombreReceta: 'Arroz con coco',
+    imagenUrl: `${CLOUDINARY}/Arroz-coco.jpg`,
+    imagen: `${CLOUDINARY}/Arroz-coco.jpg`,
     descripcion: 'Arroz costeño cocinado con leche de coco y un toque dulce.',
-    imagenPrincipal: arrozConCocoImg,
     tiempoPreparacion: 10,
     tiempoCoccion: 35,
     porciones: 5,
     dificultad: 'media',
-    momentoDia: 'almuerzo',
     estado: 'publicada',
     pasos: [
       { numeroPaso: 1, descripcion: 'Reduce la primera leche de coco a fuego medio hasta formar el titoté dorado.' },
@@ -99,13 +95,13 @@ export const recetas = [
   {
     id: 5,
     nombreReceta: 'Empanadas de carne',
+    imagenUrl: `${CLOUDINARY}/Empanada-carne.jpg`,
+    imagen: `${CLOUDINARY}/Empanada-carne.jpg`,
     descripcion: 'Empanadas de maíz rellenas de carne y papa, servidas con ají.',
-    imagenPrincipal: empanadasDeCarneImg,
     tiempoPreparacion: 40,
     tiempoCoccion: 25,
     porciones: 8,
     dificultad: 'media',
-    momentoDia: 'cena',
     estado: 'publicada',
     pasos: [
       { numeroPaso: 1, descripcion: 'Prepara el relleno mezclando carne desmechada, papa cocida en cubos y hogao.' },
@@ -114,4 +110,3 @@ export const recetas = [
     ],
   },
 ]
-
