@@ -147,35 +147,40 @@ function RecetarioPage() {
 
       {recetasFiltradas.length > 0 && (
         <ul className={styles.recipeList}>
-          {recetasFiltradas.map((receta) => (
-            <li className={styles.recipeCard} key={receta.id}>
-              {(receta.imagenUrl ?? receta.imagen) && (
-                <img
-                  className={styles.recipeImagen}
-                  src={receta.imagenUrl ?? receta.imagen}
-                  alt={`Fotografía de ${receta.nombreReceta ?? receta.titulo ?? 'la receta'}`}
-                  loading="lazy"
-                />
-              )}
-              <div>
-                <h2>{receta.nombreReceta ?? receta.titulo ?? 'Receta sin título'}</h2>
-                <p>{receta.descripcion}</p>
-                <span className={styles.recipeMeta}>
-                  {obtenerTiempoTotal(receta)} min · {receta.porciones} porciones ·{' '}
-                  {receta.dificultad} ·{' '}
-                  {receta.estado === 'publicada' ? 'Publicada' : 'Borrador'}
-                </span>
-              </div>
-              <div>
-                <Link className={styles.editLink} to={`/recetas/${receta.id}`}>
-                  Ver detalle
-                </Link>{' '}
-                <Link className={styles.editLink} to={`/recetas/${receta.id}/editar`}>
-                  Editar
-                </Link>
-              </div>
-            </li>
-          ))}
+          {recetasFiltradas.map((receta) => {
+            const titulo = receta.nombreReceta ?? receta.titulo ?? 'Receta sin título'
+            const imagen =
+              receta.imagenUrl ?? receta.imagenPrincipal ?? receta.imagen ?? receta.urlImagen
+
+            return (
+              <li className={styles.recipeCard} key={receta.id}>
+                {imagen && (
+                  <img
+                    className={styles.recipeImagen}
+                    src={imagen}
+                    alt={`Fotografía de ${titulo}`}
+                    loading="lazy"
+                  />
+                )}
+                <div className={styles.recipeContent}>
+                  <h2>
+                    <Link
+                      className={styles.recipeTitleLink}
+                      to={`/recetas/${encodeURIComponent(receta.id)}`}
+                    >
+                      {titulo}
+                    </Link>
+                  </h2>
+                  <p>{receta.descripcion}</p>
+                  <span className={styles.recipeMeta}>
+                    {obtenerTiempoTotal(receta)} min · {receta.porciones} porciones ·{' '}
+                    {receta.dificultad} ·{' '}
+                    {receta.estado === 'publicada' ? 'Publicada' : 'Borrador'}
+                  </span>
+                </div>
+              </li>
+            )
+          })}
         </ul>
       )}
     </section>

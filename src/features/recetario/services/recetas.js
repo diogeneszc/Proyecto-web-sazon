@@ -12,8 +12,7 @@ export const recetas = [
     porciones: 4,
     dificultad: 'facil',
     estado: 'publicada',
-    ingredientes:[
-
+    ingredientes: [
       {
         id: 101,
         nombreIngrediente: 'Maíz tierno desgranado',
@@ -35,7 +34,12 @@ export const recetas = [
         unidad: 'cdas',
         productoNutresa: { nombre: 'Mantequilla con sal', marca: 'La Fina' },
       },
-    ]
+    ],
+    pasos: [
+      { numeroPaso: 1, descripcion: 'Licúa o muele el maíz tierno con una pizca de sal hasta obtener una mezcla suave.' },
+      { numeroPaso: 2, descripcion: 'Incorpora el queso campesino rallado y la mantequilla derretida hasta integrar.' },
+      { numeroPaso: 3, descripcion: 'Forma discos medianos y ásalos en una sartén engrasada a fuego medio hasta dorar por ambos lados.' },
+    ],
   },
   {
     id: 2,
@@ -48,6 +52,11 @@ export const recetas = [
     porciones: 6,
     dificultad: 'media',
     estado: 'publicada',
+    pasos: [
+      { numeroPaso: 1, descripcion: 'Cocina las pechugas de pollo con cebolla larga, ajo y mazorcas en agua con sal.' },
+      { numeroPaso: 2, descripcion: 'Agrega las papas criolla, pastusa y sabanera en rodajas y cocina hasta que espese.' },
+      { numeroPaso: 3, descripcion: 'Añade las guascas al final, desmecha el pollo y sirve con crema de leche, alcaparras y aguacate.' },
+    ],
   },
   {
     id: 3,
@@ -60,6 +69,11 @@ export const recetas = [
     porciones: 4,
     dificultad: 'facil',
     estado: 'publicada',
+    pasos: [
+      { numeroPaso: 1, descripcion: 'Corta el plátano verde en trozos gruesos y fríelos a fuego medio hasta que se ablanden.' },
+      { numeroPaso: 2, descripcion: 'Aplasta cada trozo y vuelve a freír a fuego alto hasta que queden dorados y crujientes.' },
+      { numeroPaso: 3, descripcion: 'Sofríe tomate, cebolla larga y ajo para el hogao y sirve caliente sobre los patacones.' },
+    ],
   },
   {
     id: 4,
@@ -72,6 +86,11 @@ export const recetas = [
     porciones: 5,
     dificultad: 'media',
     estado: 'publicada',
+    pasos: [
+      { numeroPaso: 1, descripcion: 'Reduce la primera leche de coco a fuego medio hasta formar el titoté dorado.' },
+      { numeroPaso: 2, descripcion: 'Agrega la segunda leche de coco, sal, azúcar y uvas pasas, y deja hervir.' },
+      { numeroPaso: 3, descripcion: 'Incorpora el arroz lavado, cocina hasta secar y tapa a fuego bajo por 20 minutos.' },
+    ],
   },
   {
     id: 5,
@@ -84,5 +103,10 @@ export const recetas = [
     porciones: 8,
     dificultad: 'media',
     estado: 'publicada',
+    pasos: [
+      { numeroPaso: 1, descripcion: 'Prepara el relleno mezclando carne desmechada, papa cocida en cubos y hogao.' },
+      { numeroPaso: 2, descripcion: 'Amasa la harina de maíz con agua tibia y sal, forma discos delgados y rellénalos.' },
+      { numeroPaso: 3, descripcion: 'Cierra los bordes firmemente y fríe en aceite caliente hasta que estén doradas y crocantes.' },
+    ],
   },
 ]

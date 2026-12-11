@@ -1,13 +1,18 @@
-import axiosClient from '@/core/api/axiosClient'
+import { recetaServicio } from '@/features/recetario/services/recetaService'
 
 export const modoCocinaService = {
   async buscarPorId(id) {
-    try {
-      const response = await axiosClient.get(`/recetas/${encodeURIComponent(id)}`)
-      return response.data
-    } catch (error) {
-      console.error('Error consultando receta para modo cocina', error)
-      throw error
+    const [receta, pasos] = await Promise.all([
+      recetaServicio.buscarPorId(id),
+      recetaServicio.obtenerPasosPorReceta(id),
+    ])
+
+    if (!receta) return null
+
+    return {
+      ...receta,
+      pasos,
     }
   },
 }
+

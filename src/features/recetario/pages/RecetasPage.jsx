@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import RecetaBuscador from '../components/RecetaBuscador/RecetaBuscador';
-import RecetaFiltros from '../components/RecetaFiltros/RecetaFiltros';
+import RecetaFiltros from '../components/RecetaFiltros/RecetaFiltro';
 import RecetaGaleria from '../components/RecetaGaleria/RecetaGaleria';
 import { useBuscadorRecetas } from '../hooks/useBuscadorRecetas';
 import { useFiltrosRecetas } from '../hooks/useFiltrosRecetas';

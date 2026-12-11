@@ -1,8 +1,10 @@
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '@/core/context/useAuth'
 import RecetaIngredientes from '@/features/recetario/components/RecetaIngredientes/RecetaIngredientes'
 import RecetaPasos from '@/features/recetario/components/RecetaPasos/RecetaPasos'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
+import { esAdministrador } from '@/features/recetario/utils/permisosRecetario'
 import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
 
 function obtenerTexto(valor, alternativo = '') {
@@ -31,11 +33,30 @@ function obtenerTexto(valor, alternativo = '') {
   return String(valor)
 }
 
+const DIFICULTAD_ETIQUETAS = {
+  facil: 'Fácil',
+  media: 'Media',
+  dificil: 'Difícil',
+}
+
+const ESTADO_ETIQUETAS = {
+  publicada: 'Publicada',
+  borrador: 'Borrador',
+}
+
+function formatearMinutos(valor, alternativo = 'No especificado') {
+  const texto = obtenerTexto(valor, '')
+  if (!texto) return alternativo
+  return /^\d+(\.\d+)?$/.test(texto.trim()) ? `${texto.trim()} min` : texto
+}
+
 function RecetaDetallePage() {
   const { id } = useParams()
-  const location = useLocation()
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, user } = useAuth()
   const { receta, isLoading, error, empty } = useRecetaDetalle(id)
+  const [imagenFallida, setImagenFallida] = useState('')
+
+  const puedeEditar = isAuthenticated && esAdministrador(user)
 
   const titulo = obtenerTexto(
     receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre ?? receta?.title,
@@ -43,24 +64,32 @@ function RecetaDetallePage() {
   )
   const imagen = obtenerTexto(
     receta?.imagenPrincipal ??
+      receta?.imagenUrl ??
       receta?.imagen ??
       receta?.urlImagen ??
       receta?.image,
   )
+  const mostrarImagen = Boolean(imagen) && imagenFallida !== imagen
+
+  const dificultadCruda = obtenerTexto(
+    receta?.dificultad ?? receta?.difficulty,
+    '',
+  )
+  const estadoCrudo = obtenerTexto(
+    receta?.estadoPublicacion ?? receta?.estado,
+    '',
+  )
+
   const metadatos = [
     {
       etiqueta: 'Preparación',
-      valor: obtenerTexto(
+      valor: formatearMinutos(
         receta?.tiempoPreparacion ?? receta?.tiempo ?? receta?.preparationTime,
-        'No especificado',
       ),
     },
     {
       etiqueta: 'Cocción',
-      valor: obtenerTexto(
-        receta?.tiempoCoccion ?? receta?.cookingTime,
-        'No especificado',
-      ),
+      valor: formatearMinutos(receta?.tiempoCoccion ?? receta?.cookingTime),
     },
     {
       etiqueta: 'Porciones',
@@ -71,17 +100,15 @@ function RecetaDetallePage() {
     },
     {
       etiqueta: 'Dificultad',
-      valor: obtenerTexto(
-        receta?.dificultad ?? receta?.difficulty,
-        'No especificada',
-      ),
+      valor:
+        DIFICULTAD_ETIQUETAS[dificultadCruda.toLowerCase()] ??
+        (dificultadCruda || 'No especificada'),
     },
     {
       etiqueta: 'Estado',
-      valor: obtenerTexto(
-        receta?.estadoPublicacion ?? receta?.estado,
-        'Sin publicar',
-      ),
+      valor:
+        ESTADO_ETIQUETAS[estadoCrudo.toLowerCase()] ??
+        (estadoCrudo || 'Sin publicar'),
     },
   ]
 
@@ -153,8 +180,12 @@ function RecetaDetallePage() {
               aria-label="Imagen y datos de la receta"
             >
               <div className={styles.imagenPrincipal}>
-                {imagen ? (
-                  <img src={imagen} alt={titulo} />
+                {mostrarImagen ? (
+                  <img
+                    src={imagen}
+                    alt={titulo}
+                    onError={() => setImagenFallida(imagen)}
+                  />
                 ) : (
                   <p className={styles.imagenNoDisponible}>
                     Imagen de receta no disponible
@@ -187,21 +218,18 @@ function RecetaDetallePage() {
           <nav className={styles.acciones} aria-label="Acciones de receta">
             <Link
               className={styles.botonCocina}
-              to={
-                isAuthenticated
-                  ? `/recetas/${encodeURIComponent(id)}/editar`
-                  : '/login'
-              }
-              state={isAuthenticated ? undefined : { from: location }}
-            >
-              Editar receta
-            </Link>
-            <Link
-              className={styles.botonCocina}
               to={`/recetas/${encodeURIComponent(id)}/cocina`}
             >
               Iniciar modo cocina
             </Link>
+            {puedeEditar && (
+              <Link
+                className={styles.botonEditar}
+                to={`/recetas/${encodeURIComponent(id)}/editar`}
+              >
+                Editar receta
+              </Link>
+            )}
           </nav>
         </>
       )}

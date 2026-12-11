@@ -1,32 +1,74 @@
-import styles from './RecetaTarjeta.module.css';
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import styles from './RecetaTarjeta.module.css'
 
-export default function RecetaTarjeta({ receta }) {
-  const {
-    tiempoPreparacion,
-    tiempoCoccion,
-    porciones,
-    dificultad,
-    momentoDelDia,
-  } = receta;
+const DIFICULTAD_ETIQUETAS = {
+  facil: 'Fácil',
+  media: 'Media',
+  dificil: 'Difícil',
+}
 
-  const titulo = receta.nombreReceta ?? receta.titulo ?? 'Receta sin título';
-  const imagenUrl = receta.imagenUrl ?? receta.imagen ?? receta.urlImagen ?? '';
-  const altTexto = `Fotografía de ${titulo}`;
+/**
+ * Tarjeta de receta con imagen y título interactivo hacia la vista detallada.
+ *
+ * @param {{ receta: Record<string, unknown> }} props
+ */
+export default function RecetaTarjeta({ receta = {} }) {
+  const [imagenFallida, setImagenFallida] = useState('')
+
+  const id = receta.id ?? receta._id
+  const titulo =
+    receta.nombreReceta ?? receta.titulo ?? receta.nombre ?? receta.title ?? 'Receta sin título'
+  const descripcion = receta.descripcion ?? receta.resumen ?? ''
+  const imagenUrl =
+    receta.imagenUrl ??
+    receta.imagenPrincipal ??
+    receta.imagen ??
+    receta.urlImagen ??
+    receta.image ??
+    ''
+  const tiempoPreparacion = receta.tiempoPreparacion
+  const tiempoCoccion = receta.tiempoCoccion
+  const porciones = receta.porciones ?? receta.raciones
+  const dificultadCruda = receta.dificultad ?? receta.nivelDificultad ?? ''
+  const dificultad =
+    DIFICULTAD_ETIQUETAS[String(dificultadCruda).toLowerCase()] ?? dificultadCruda
+  const momentoDelDia = receta.momentoDelDia ?? receta.momentoDia ?? receta.momento ?? ''
+
+  const mostrarImagen = Boolean(imagenUrl) && imagenFallida !== imagenUrl
+  const altTexto = `Fotografía de ${titulo}`
+  const rutaDetalle = id != null ? `/recetas/${encodeURIComponent(id)}` : null
 
   return (
-    <article className={styles['receta-tarjeta']}>
+    <article className={styles.tarjeta}>
       <figure className={styles.figura}>
-        {imagenUrl ? (
-          <img src={imagenUrl} alt={altTexto} className={styles.imagen} loading="lazy" />
+        {mostrarImagen ? (
+          <img
+            src={imagenUrl}
+            alt={altTexto}
+            className={styles.imagen}
+            loading="lazy"
+            onError={() => setImagenFallida(imagenUrl)}
+          />
         ) : (
           <div className={styles.sinImagen} aria-label={altTexto}>
-            Sin imagen
+            Imagen no disponible
           </div>
         )}
       </figure>
 
       <div className={styles.contenido}>
-        <h2 className={styles.titulo}>{titulo}</h2>
+        <h2 className={styles.titulo}>
+          {rutaDetalle ? (
+            <Link className={styles.tituloEnlace} to={rutaDetalle}>
+              {titulo}
+            </Link>
+          ) : (
+            titulo
+          )}
+        </h2>
+
+        {descripcion ? <p className={styles.descripcion}>{descripcion}</p> : null}
 
         <dl className={styles.metadatos}>
           {tiempoPreparacion != null && (
@@ -62,5 +104,5 @@ export default function RecetaTarjeta({ receta }) {
         </dl>
       </div>
     </article>
-  );
+  )
 }

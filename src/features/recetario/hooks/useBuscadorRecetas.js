@@ -60,11 +60,12 @@ export function useBuscadorRecetas(delayMs = 300) {
 
     return recetas.filter((receta) => {
       const campos = [
+        receta.nombreReceta,
         receta.titulo,
         receta.nombre,
         receta.descripcion,
         receta.dificultad,
-        receta.momentoDia ?? receta.momento,
+        receta.momentoDia ?? receta.momentoDelDia ?? receta.momento,
       ];
 
       return campos.some((campo) =>

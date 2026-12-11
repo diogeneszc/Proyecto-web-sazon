@@ -60,7 +60,7 @@
 .recipeCard {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--space-md);
   border: 1px solid var(--color-header-border);
   border-radius: var(--radius-md);
@@ -68,9 +68,26 @@
   padding: var(--space-lg);
 }
 
+.recipeContent {
+  flex: 1;
+  min-width: 0;
+}
+
 .recipeCard h2 {
   margin-bottom: var(--space-xs);
   font-size: var(--text-2xl);
+}
+
+.recipeTitleLink {
+  color: var(--color-green-night);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.recipeTitleLink:hover {
+  color: var(--color-primary-light);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
 }
 
 .recipeCard p {
