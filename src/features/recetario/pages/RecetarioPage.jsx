@@ -149,6 +149,14 @@ function RecetarioPage() {
         <ul className={styles.recipeList}>
           {recetasFiltradas.map((receta) => (
             <li className={styles.recipeCard} key={receta.id}>
+              {(receta.imagenUrl ?? receta.imagen) && (
+                <img
+                  className={styles.recipeImagen}
+                  src={receta.imagenUrl ?? receta.imagen}
+                  alt={`Fotografía de ${receta.nombreReceta ?? receta.titulo ?? 'la receta'}`}
+                  loading="lazy"
+                />
+              )}
               <div>
                 <h2>{receta.nombreReceta ?? receta.titulo ?? 'Receta sin título'}</h2>
                 <p>{receta.descripcion}</p>

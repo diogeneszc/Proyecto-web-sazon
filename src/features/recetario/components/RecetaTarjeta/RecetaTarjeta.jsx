@@ -2,8 +2,6 @@ import styles from './RecetaTarjeta.module.css';
 
 export default function RecetaTarjeta({ receta }) {
   const {
-    titulo = 'Receta sin título',
-    imagenUrl = '',
     tiempoPreparacion,
     tiempoCoccion,
     porciones,
@@ -11,6 +9,8 @@ export default function RecetaTarjeta({ receta }) {
     momentoDelDia,
   } = receta;
 
+  const titulo = receta.nombreReceta ?? receta.titulo ?? 'Receta sin título';
+  const imagenUrl = receta.imagenUrl ?? receta.imagen ?? receta.urlImagen ?? '';
   const altTexto = `Fotografía de ${titulo}`;
 
   return (
