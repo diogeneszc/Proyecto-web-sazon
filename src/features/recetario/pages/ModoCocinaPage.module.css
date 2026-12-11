@@ -1,3 +1,15 @@
+@keyframes aparecerSuave {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .pagina {
   display: grid;
   gap: var(--space-lg);
@@ -5,6 +17,7 @@
   min-width: 0;
   max-width: 72rem;
   margin-inline: auto;
+  animation: aparecerSuave 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .cabecera {
@@ -61,6 +74,7 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-header-border);
   box-shadow: var(--shadow-sm);
+  animation: aparecerSuave 240ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
 }
 
 .progresoGeneralFila {
@@ -189,6 +203,7 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-header-border);
   box-shadow: var(--shadow-md);
+  animation: aparecerSuave 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .pasoCabecera {
@@ -196,6 +211,7 @@
   gap: var(--space-sm);
   padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--color-bg-secondary);
+  animation: aparecerSuave 220ms cubic-bezier(0.22, 1, 0.36, 1) 20ms both;
 }
 
 .contadorPaso {
@@ -239,6 +255,14 @@
   display: grid;
   gap: var(--space-md);
   min-width: 0;
+}
+
+.columnaAcciones {
+  animation: aparecerSuave 240ms cubic-bezier(0.22, 1, 0.36, 1) 55ms both;
+}
+
+.columnaApoyo {
+  animation: aparecerSuave 260ms cubic-bezier(0.22, 1, 0.36, 1) 95ms both;
 }
 
 .cajaIngredientes {
@@ -317,6 +341,7 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-header-border);
   box-shadow: var(--shadow-sm);
+  animation: aparecerSuave 240ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
 
 .avisoAvance {

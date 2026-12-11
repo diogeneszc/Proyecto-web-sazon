@@ -266,7 +266,11 @@ function ModoCocinaPage() {
       ) : (
         pasoEnCurso && (
           <div className={styles.experiencia}>
-            <article className={styles.tarjetaPaso} aria-live="polite">
+            <article
+              key={`paso-tarjeta-${pasoActual}`}
+              className={styles.tarjetaPaso}
+              aria-live="polite"
+            >
               <div className={styles.pasoCabecera}>
                 <span className={styles.contadorPaso}>
                   Paso {pasoActual + 1} de {pasos.length}
