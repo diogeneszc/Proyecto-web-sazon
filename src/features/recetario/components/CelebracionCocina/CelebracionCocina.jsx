@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from './CelebracionCocina.module.css'
 
 const ESTRELLAS = [1, 2, 3, 4, 5]
@@ -126,7 +127,7 @@ export default function CelebracionCocina({
       <div className={styles.accionesCompartir}>
         <button
           type="button"
-          className={styles.botonCompartir}
+          className={`${botonesStyles.boton} ${botonesStyles.botonPrimario}`}
           onClick={manejarCompartir}
         >
           Compartir mi plato
@@ -142,18 +143,21 @@ export default function CelebracionCocina({
       <div className={styles.accionesFinales}>
         <button
           type="button"
-          className={styles.botonSecundario}
+          className={`${botonesStyles.boton} ${botonesStyles.botonSecundario}`}
           onClick={onReiniciar}
         >
           Cocinar de nuevo
         </button>
         <Link
-          className={styles.botonSecundario}
+          className={`${botonesStyles.boton} ${botonesStyles.botonSecundario}`}
           to={`/recetas/${encodeURIComponent(recetaId)}`}
         >
           Ver detalle
         </Link>
-        <Link className={styles.botonPrimario} to="/recetario">
+        <Link
+          className={`${botonesStyles.boton} ${botonesStyles.botonPrimario}`}
+          to="/recetario"
+        >
           Explorar más recetas
         </Link>
       </div>

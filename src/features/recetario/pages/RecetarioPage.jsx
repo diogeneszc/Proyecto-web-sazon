@@ -171,51 +171,50 @@ function RecetarioPage() {
 
             return (
               <li className={styles.recipeCard} key={receta.id}>
-                <div className={styles.recipeMedia}>
-                  {mostrarImagen ? (
-                    <img
-                      className={styles.recipeImagen}
-                      src={imagen}
-                      alt={`Fotografía de ${titulo}`}
-                      loading="lazy"
-                      onError={() => marcarImagenFallida(receta.id, imagen)}
-                    />
-                  ) : (
-                    <div className={styles.recipeSinImagen} aria-label={`Fotografía de ${titulo}`}>
-                      Imagen no disponible
-                    </div>
-                  )}
-                  {dificultad && (
-                    <span className={styles.recipeBadge}>{dificultad}</span>
-                  )}
-                </div>
-
-                <div className={styles.recipeContent}>
-                  <h2 className={styles.recipeTitle}>
-                    <Link
-                      className={styles.recipeTitleLink}
-                      to={`/recetas/${encodeURIComponent(receta.id)}`}
-                    >
-                      {titulo}
-                    </Link>
-                  </h2>
-
-                  {receta.descripcion && (
-                    <p className={styles.recipeDescription}>{receta.descripcion}</p>
-                  )}
-
-                  <div className={styles.recipeMeta}>
-                    <span className={styles.metaChip}>{tiempoTotal} min</span>
-                    {receta.porciones != null && (
-                      <span className={styles.metaChip}>
-                        {receta.porciones} porciones
-                      </span>
+                <Link
+                  className={styles.recipeCardLink}
+                  to={`/recetas/${encodeURIComponent(receta.id)}`}
+                  aria-label={`Ver receta ${titulo}`}
+                >
+                  <div className={styles.recipeMedia}>
+                    {mostrarImagen ? (
+                      <img
+                        className={styles.recipeImagen}
+                        src={imagen}
+                        alt={`Fotografía de ${titulo}`}
+                        loading="lazy"
+                        onError={() => marcarImagenFallida(receta.id, imagen)}
+                      />
+                    ) : (
+                      <div className={styles.recipeSinImagen} aria-hidden="true">
+                        Imagen no disponible
+                      </div>
                     )}
-                    <span className={styles.metaChip}>
-                      {receta.estado === 'publicada' ? 'Publicada' : 'Borrador'}
-                    </span>
+                    {dificultad && (
+                      <span className={styles.recipeBadge}>{dificultad}</span>
+                    )}
                   </div>
-                </div>
+
+                  <div className={styles.recipeContent}>
+                    <h2 className={styles.recipeTitle}>{titulo}</h2>
+
+                    {receta.descripcion && (
+                      <p className={styles.recipeDescription}>{receta.descripcion}</p>
+                    )}
+
+                    <div className={styles.recipeMeta}>
+                      <span className={styles.metaChip}>{tiempoTotal} min</span>
+                      {receta.porciones != null && (
+                        <span className={styles.metaChip}>
+                          {receta.porciones} porciones
+                        </span>
+                      )}
+                      <span className={styles.metaChip}>
+                        {receta.estado === 'publicada' ? 'Publicada' : 'Borrador'}
+                      </span>
+                    </div>
+                  </div>
+                </Link>
               </li>
             )
           })}

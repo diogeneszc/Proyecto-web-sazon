@@ -70,13 +70,13 @@
 }
 
 .barra::-webkit-progress-value {
-  background-color: var(--color-primary-light);
+  background-color: var(--color-sidebar-bg);
   border-radius: var(--radius-full);
   transition: width var(--transition-normal);
 }
 
 .barra::-moz-progress-bar {
-  background-color: var(--color-primary-light);
+  background-color: var(--color-sidebar-bg);
   border-radius: var(--radius-full);
 }
 
@@ -84,47 +84,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-sm);
-}
-
-.boton {
-  min-height: 3.25rem;
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  font-size: var(--text-base);
-  font-weight: 700;
-  touch-action: manipulation;
-  transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    border-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.botonPrincipal {
-  background-color: var(--color-primary);
-  border: 2px solid var(--color-primary);
-  color: var(--color-sidebar-text);
-}
-
-.botonPrincipal:hover {
-  background-color: var(--color-primary-light);
-  border-color: var(--color-primary-light);
-}
-
-.botonSecundario {
-  background-color: var(--color-surface);
-  border: 2px solid var(--color-green-night);
-  color: var(--color-green-night);
-}
-
-.botonSecundario:hover:not(:disabled) {
-  background-color: var(--color-bg-secondary);
-}
-
-.boton:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
 }
 
 @media (min-width: 768px) {

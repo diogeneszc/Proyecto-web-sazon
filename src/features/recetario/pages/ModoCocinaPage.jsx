@@ -4,6 +4,7 @@ import CelebracionCocina from '@/features/recetario/components/CelebracionCocina
 import PasoChecklistCocina from '@/features/recetario/components/PasoChecklistCocina/PasoChecklistCocina'
 import TemporizadorCocina from '@/features/recetario/components/TemporizadorCocina/TemporizadorCocina'
 import useModoCocina from '@/features/recetario/hooks/useModoCocina'
+import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from './ModoCocinaPage.module.css'
 
 function ModoCocinaPage() {
@@ -355,7 +356,7 @@ function ModoCocinaPage() {
                 aria-label="Navegación de pasos"
               >
                 <button
-                  className={styles.botonAnterior}
+                  className={`${botonesStyles.boton} ${botonesStyles.botonTactil} ${botonesStyles.botonSecundario}`}
                   type="button"
                   onClick={irAlPasoAnterior}
                   disabled={pasoActual === 0}
@@ -364,7 +365,11 @@ function ModoCocinaPage() {
                 </button>
 
                 <button
-                  className={`${styles.botonSiguiente} ${!pasoActualCompleto ? styles.botonBloqueado : ''}`}
+                  className={`${botonesStyles.boton} ${botonesStyles.botonTactil} ${
+                    pasoActualCompleto
+                      ? botonesStyles.botonPrimario
+                      : botonesStyles.botonBloqueado
+                  }`}
                   type="button"
                   onClick={irAlSiguientePaso}
                   disabled={!pasoActualCompleto}

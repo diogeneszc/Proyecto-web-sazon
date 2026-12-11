@@ -5,6 +5,7 @@ import RecetaIngredientes from '@/features/recetario/components/RecetaIngredient
 import RecetaPasos from '@/features/recetario/components/RecetaPasos/RecetaPasos'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
 import { puedeEditarReceta } from '@/features/recetario/utils/permisosRecetario'
+import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
 
 function obtenerTexto(valor, alternativo = '') {
@@ -217,14 +218,14 @@ function RecetaDetallePage() {
 
           <nav className={styles.acciones} aria-label="Acciones de receta">
             <Link
-              className={styles.botonCocina}
+              className={`${botonesStyles.boton} ${botonesStyles.botonPrimario}`}
               to={`/recetas/${encodeURIComponent(id)}/cocina`}
             >
               Iniciar modo cocina
             </Link>
             {puedeEditar && (
               <Link
-                className={styles.botonEditar}
+                className={`${botonesStyles.boton} ${botonesStyles.botonSecundario}`}
                 to={`/recetas/${encodeURIComponent(id)}/editar`}
               >
                 Editar receta

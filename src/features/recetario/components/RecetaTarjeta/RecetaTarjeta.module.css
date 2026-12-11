@@ -7,6 +7,7 @@
   border-radius: calc(var(--radius-lg) + var(--space-xs));
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
   transition:
     transform var(--transition-normal),
     box-shadow var(--transition-normal),
@@ -15,9 +16,26 @@
 
 .tarjeta:hover,
 .tarjeta:focus-within {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-primary-light);
+  transform: translateY(-8px) scale(1.015);
+  box-shadow:
+    var(--shadow-md),
+    0 12px 24px color-mix(in srgb, var(--color-dark-brown) 12%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--color-sidebar-bg) 28%, transparent);
+  border-color: var(--color-sidebar-bg);
+}
+
+.tarjetaEnlace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tarjetaEnlace:hover {
+  color: inherit;
 }
 
 .figura {
@@ -66,21 +84,15 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-lg);
+  color: var(--color-green-night);
   line-height: 1.25;
   overflow-wrap: anywhere;
-}
-
-.tituloEnlace {
-  display: inline-block;
-  color: var(--color-green-night);
-  text-decoration: none;
   transition: color var(--transition-fast);
 }
 
-.tituloEnlace:hover {
-  color: var(--color-primary-light);
-  text-decoration: underline;
-  text-underline-offset: 0.2rem;
+.tarjeta:hover .titulo,
+.tarjeta:focus-within .titulo {
+  color: var(--color-sidebar-bg);
 }
 
 .descripcion {

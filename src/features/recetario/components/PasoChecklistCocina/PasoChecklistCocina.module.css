@@ -40,7 +40,7 @@
 }
 
 .porcentajeCompleto {
-  background-color: var(--color-primary);
+  background-color: var(--color-sidebar-bg);
   color: var(--color-sidebar-text);
 }
 
@@ -68,13 +68,13 @@
 }
 
 .barraProgreso::-webkit-progress-value {
-  background-color: var(--color-primary-light);
+  background-color: var(--color-sidebar-bg);
   border-radius: var(--radius-full);
   transition: width var(--transition-normal);
 }
 
 .barraProgreso::-moz-progress-bar {
-  background-color: var(--color-primary-light);
+  background-color: var(--color-sidebar-bg);
   border-radius: var(--radius-full);
 }
 
@@ -102,7 +102,7 @@
   gap: var(--space-md);
   min-height: 3.75rem;
   padding: var(--space-md);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 2px solid var(--color-header-border);
   background-color: var(--color-surface);
   color: var(--color-text);
@@ -116,7 +116,7 @@
 }
 
 .tarea:hover {
-  border-color: var(--color-primary-light);
+  border-color: var(--color-sidebar-bg);
 }
 
 .tarea:has(.checkboxNativo:focus-visible) {
@@ -125,7 +125,7 @@
 }
 
 .tareaCompletada {
-  border-color: var(--color-primary-light);
+  border-color: var(--color-sidebar-bg);
   background-color: var(--color-bg-main);
 }
 
@@ -142,8 +142,8 @@
   place-items: center;
   width: 2rem;
   height: 2rem;
-  border-radius: var(--radius-sm);
-  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-sidebar-bg);
   background-color: var(--color-surface);
   color: var(--color-sidebar-text);
   font-family: var(--font-mono);
@@ -153,8 +153,8 @@
 }
 
 .tareaCompletada .casillaVisual {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: var(--color-sidebar-bg);
+  border-color: var(--color-sidebar-bg);
 }
 
 .textoTarea {

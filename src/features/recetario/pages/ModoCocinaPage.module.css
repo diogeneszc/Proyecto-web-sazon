@@ -99,13 +99,13 @@
 }
 
 .barraGeneral::-webkit-progress-value {
-  background-color: var(--color-primary);
+  background-color: var(--color-sidebar-bg);
   border-radius: var(--radius-full);
   transition: width var(--transition-normal);
 }
 
 .barraGeneral::-moz-progress-bar {
-  background-color: var(--color-primary);
+  background-color: var(--color-sidebar-bg);
   border-radius: var(--radius-full);
 }
 
@@ -145,8 +145,8 @@
 }
 
 .stepCompletado {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: var(--color-sidebar-bg);
+  border-color: var(--color-sidebar-bg);
   color: var(--color-sidebar-text);
 }
 
@@ -345,59 +345,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
-}
-
-.botonAnterior,
-.botonSiguiente {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.75rem;
-  padding: var(--space-md) var(--space-lg);
-  border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  font-size: var(--text-base);
-  font-weight: 700;
-  touch-action: manipulation;
-  transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    border-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.botonAnterior {
-  background-color: var(--color-surface);
-  border: 2px solid var(--color-green-night);
-  color: var(--color-green-night);
-}
-
-.botonAnterior:hover:not(:disabled) {
-  background-color: var(--color-bg-secondary);
-}
-
-.botonSiguiente {
-  background-color: var(--color-primary);
-  border: 2px solid var(--color-primary);
-  color: var(--color-sidebar-text);
-}
-
-.botonSiguiente:hover:not(:disabled) {
-  background-color: var(--color-primary-light);
-  border-color: var(--color-primary-light);
-  transform: translateY(-1px);
-}
-
-.botonAnterior:disabled,
-.botonSiguiente:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-.botonBloqueado {
-  background-color: var(--color-bg-secondary);
-  border-color: var(--color-header-border);
-  color: var(--color-text-muted);
 }
 
 .estado,

@@ -39,8 +39,8 @@ export default function RecetaTarjeta({ receta = {} }) {
   const altTexto = `Fotografía de ${titulo}`
   const rutaDetalle = id != null ? `/recetas/${encodeURIComponent(id)}` : null
 
-  return (
-    <article className={styles.tarjeta}>
+  const contenidoTarjeta = (
+    <>
       <figure className={styles.figura}>
         {mostrarImagen ? (
           <img
@@ -51,22 +51,14 @@ export default function RecetaTarjeta({ receta = {} }) {
             onError={() => setImagenFallida(imagenUrl)}
           />
         ) : (
-          <div className={styles.sinImagen} aria-label={altTexto}>
+          <div className={styles.sinImagen} aria-hidden="true">
             Imagen no disponible
           </div>
         )}
       </figure>
 
       <div className={styles.contenido}>
-        <h2 className={styles.titulo}>
-          {rutaDetalle ? (
-            <Link className={styles.tituloEnlace} to={rutaDetalle}>
-              {titulo}
-            </Link>
-          ) : (
-            titulo
-          )}
-        </h2>
+        <h2 className={styles.titulo}>{titulo}</h2>
 
         {descripcion ? <p className={styles.descripcion}>{descripcion}</p> : null}
 
@@ -103,6 +95,22 @@ export default function RecetaTarjeta({ receta = {} }) {
           )}
         </dl>
       </div>
+    </>
+  )
+
+  return (
+    <article className={styles.tarjeta}>
+      {rutaDetalle ? (
+        <Link
+          className={styles.tarjetaEnlace}
+          to={rutaDetalle}
+          aria-label={`Ver receta ${titulo}`}
+        >
+          {contenidoTarjeta}
+        </Link>
+      ) : (
+        contenidoTarjeta
+      )}
     </article>
   )
 }

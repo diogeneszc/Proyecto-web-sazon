@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from './TemporizadorCocina.module.css'
 
 function formatearTiempo(segundosTotales) {
@@ -85,7 +86,7 @@ export default function TemporizadorCocina({ segundosIniciales = 0 }) {
       <div className={styles.controles}>
         <button
           type="button"
-          className={`${styles.boton} ${styles.botonPrincipal}`}
+          className={`${botonesStyles.boton} ${botonesStyles.botonPrimario}`}
           onClick={alternarTemporizador}
         >
           {completado ? 'Repetir tiempo' : activo ? 'Pausar' : 'Iniciar'}
@@ -93,7 +94,7 @@ export default function TemporizadorCocina({ segundosIniciales = 0 }) {
 
         <button
           type="button"
-          className={`${styles.boton} ${styles.botonSecundario}`}
+          className={`${botonesStyles.boton} ${botonesStyles.botonSecundario}`}
           onClick={reiniciarTemporizador}
           disabled={!activo && segundosRestantes === segundosIniciales}
         >

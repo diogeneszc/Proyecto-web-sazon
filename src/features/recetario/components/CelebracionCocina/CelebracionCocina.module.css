@@ -124,24 +124,6 @@
   gap: var(--space-sm);
 }
 
-.botonCompartir {
-  min-height: 3.25rem;
-  padding: var(--space-sm) var(--space-xl);
-  border-radius: var(--radius-full);
-  background-color: var(--color-water-green);
-  color: var(--color-sidebar-text);
-  font-family: var(--font-mono);
-  font-size: var(--text-base);
-  font-weight: 700;
-  touch-action: manipulation;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.botonCompartir:hover {
-  background-color: var(--color-primary);
-  transform: translateY(-1px);
-}
-
 .feedback {
   margin: 0;
   color: var(--color-green-night);
@@ -153,45 +135,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-sm);
-}
-
-.botonPrimario,
-.botonSecundario {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.25rem;
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  font-size: var(--text-base);
-  font-weight: 700;
-  text-decoration: none;
-  touch-action: manipulation;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.botonPrimario {
-  background-color: var(--color-primary);
-  border: 2px solid var(--color-primary);
-  color: var(--color-sidebar-text);
-}
-
-.botonPrimario:hover {
-  background-color: var(--color-primary-light);
-  border-color: var(--color-primary-light);
-  color: var(--color-sidebar-text);
-}
-
-.botonSecundario {
-  background-color: var(--color-surface);
-  border: 2px solid var(--color-green-night);
-  color: var(--color-green-night);
-}
-
-.botonSecundario:hover {
-  background-color: var(--color-bg-secondary);
-  color: var(--color-green-night);
 }
 
 @media (min-width: 768px) {
