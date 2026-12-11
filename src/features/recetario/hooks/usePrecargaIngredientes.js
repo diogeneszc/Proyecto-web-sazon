@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { recetaServicio } from '@/features/recetario/services/recetaService';
 
+const normalizarIngrediente = (item, indice) => ({
+  ...item,
+  productoId: String(item.productoId ?? `ingrediente-${item.id ?? indice}`),
+  nombre: item.nombre ?? item.nombreIngrediente,
+});
+
 const usePrecargaIngredientes = (id, setIngredientes) => {
   const [isLoading, setIsLoading] = useState(Boolean(id));
   const [error, setError] = useState(null);
@@ -17,8 +23,8 @@ const usePrecargaIngredientes = (id, setIngredientes) => {
         if (!activo) return;
         const lista = Array.isArray(receta?.ingredientes)
           ? receta.ingredientes
-              .filter((item) => item && item.productoId)
-              .map((item) => ({ ...item, productoId: String(item.productoId) }))
+              .filter((item) => item && typeof item === 'object')
+              .map(normalizarIngrediente)
           : [];
         setIngredientes(lista);
         setEmpty(lista.length === 0);
