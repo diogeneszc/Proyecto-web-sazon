@@ -1,4 +1,8 @@
 import axiosClient from '@/core/api/axiosClient'
+import { productos as productosLocales } from '@/features/recetario/services/productos'
+
+const RECURSO = '/productos'
+const HAY_API = Boolean(import.meta.env.VITE_API_URL)
 
 function validarDatosJson(data) {
   let datos = data
@@ -18,27 +22,33 @@ function validarDatosJson(data) {
   return datos
 }
 
-const RECURSO = '/productos'
+function buscarProductoLocal(id) {
+  return productosLocales.find((producto) => String(producto.id) === String(id)) ?? null
+}
 
 export const productoServicio = {
   async obtenerProductos() {
+    if (!HAY_API) return productosLocales
+
     try {
       const response = await axiosClient.get(RECURSO)
       const datos = validarDatosJson(response.data)
       if (Array.isArray(datos)) return datos
-      return Array.isArray(datos?.productos) ? datos.productos : []
+      return Array.isArray(datos?.productos) ? datos.productos : productosLocales
     } catch {
-      return []
+      return productosLocales
     }
   },
 
   async buscarProductoPorId(id) {
+    if (!HAY_API) return buscarProductoLocal(id)
+
     try {
       const response = await axiosClient.get(`${RECURSO}/${encodeURIComponent(id)}`)
       const datos = validarDatosJson(response.data)
-      return datos?.producto ?? datos
+      return datos?.producto ?? datos ?? buscarProductoLocal(id)
     } catch {
-      return null
+      return buscarProductoLocal(id)
     }
   },
 }
