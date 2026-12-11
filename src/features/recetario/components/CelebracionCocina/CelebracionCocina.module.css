@@ -1,0 +1,206 @@
+.celebracion {
+  display: grid;
+  gap: var(--space-lg);
+  width: 100%;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.encabezado {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+}
+
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-accent);
+  color: var(--color-green-night);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.subtitulo {
+  max-width: 42rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+}
+
+.imagenContenedor {
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--color-bg-secondary);
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resumenLogro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.metrica {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-header-border);
+}
+
+.metrica strong {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-green-night);
+}
+
+.metrica span {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.calificacion {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-header-border);
+}
+
+.estrellas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.estrella {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-header-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-2xl);
+  touch-action: manipulation;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.estrella:hover {
+  transform: scale(1.08);
+  border-color: var(--color-support-toast);
+}
+
+.estrellaActiva {
+  border-color: var(--color-support-toast);
+  color: var(--color-support-orange);
+}
+
+.accionesCompartir {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+}
+
+.botonCompartir {
+  min-height: 3.25rem;
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--radius-full);
+  background-color: var(--color-water-green);
+  color: var(--color-sidebar-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: 700;
+  touch-action: manipulation;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.botonCompartir:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.feedback {
+  margin: 0;
+  color: var(--color-green-night);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.accionesFinales {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+
+.botonPrimario,
+.botonSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: 700;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.botonPrimario {
+  background-color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  color: var(--color-sidebar-text);
+}
+
+.botonPrimario:hover {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+  color: var(--color-sidebar-text);
+}
+
+.botonSecundario {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-green-night);
+  color: var(--color-green-night);
+}
+
+.botonSecundario:hover {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-green-night);
+}
+
+@media (min-width: 768px) {
+  .celebracion {
+    padding: var(--space-xl);
+  }
+
+  .accionesFinales {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+}
