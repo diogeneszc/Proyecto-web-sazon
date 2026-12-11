@@ -4,7 +4,7 @@ import { useAuth } from '@/core/context/useAuth'
 import RecetaIngredientes from '@/features/recetario/components/RecetaIngredientes/RecetaIngredientes'
 import RecetaPasos from '@/features/recetario/components/RecetaPasos/RecetaPasos'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
-import { esAdministrador } from '@/features/recetario/utils/permisosRecetario'
+import { puedeEditarReceta } from '@/features/recetario/utils/permisosRecetario'
 import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
 
 function obtenerTexto(valor, alternativo = '') {
@@ -52,11 +52,11 @@ function formatearMinutos(valor, alternativo = 'No especificado') {
 
 function RecetaDetallePage() {
   const { id } = useParams()
-  const { isAuthenticated, user } = useAuth()
+  const { isAuthenticated, user, token } = useAuth()
   const { receta, isLoading, error, empty } = useRecetaDetalle(id)
   const [imagenFallida, setImagenFallida] = useState('')
 
-  const puedeEditar = isAuthenticated && esAdministrador(user)
+  const puedeEditar = puedeEditarReceta(user, { isAuthenticated, token })
 
   const titulo = obtenerTexto(
     receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre ?? receta?.title,

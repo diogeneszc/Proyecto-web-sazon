@@ -34,11 +34,18 @@ function coincideDificultad(receta, filtroDificultad) {
   return normalizarTexto(receta?.dificultad) === normalizarTexto(filtroDificultad)
 }
 
+const DIFICULTAD_ETIQUETAS = {
+  facil: 'Fácil',
+  media: 'Media',
+  dificil: 'Difícil',
+}
+
 function RecetarioPage() {
   const { recetas, isLoading, error, cargarRecetas } = useRecetaEditor()
 
   const [filtroTiempo, setFiltroTiempo] = useState('todos')
   const [filtroDificultad, setFiltroDificultad] = useState('todas')
+  const [imagenesFallidas, setImagenesFallidas] = useState({})
 
   useEffect(() => {
     cargarRecetas()
@@ -58,6 +65,10 @@ function RecetarioPage() {
   function limpiarFiltros() {
     setFiltroTiempo('todos')
     setFiltroDificultad('todas')
+  }
+
+  function marcarImagenFallida(clave, url) {
+    setImagenesFallidas((actual) => ({ ...actual, [clave]: url }))
   }
 
   return (
@@ -151,19 +162,36 @@ function RecetarioPage() {
             const titulo = receta.nombreReceta ?? receta.titulo ?? 'Receta sin título'
             const imagen =
               receta.imagenUrl ?? receta.imagenPrincipal ?? receta.imagen ?? receta.urlImagen
+            const mostrarImagen =
+              Boolean(imagen) && imagenesFallidas[receta.id] !== imagen
+            const dificultad =
+              DIFICULTAD_ETIQUETAS[normalizarTexto(receta.dificultad)] ??
+              receta.dificultad
+            const tiempoTotal = obtenerTiempoTotal(receta)
 
             return (
               <li className={styles.recipeCard} key={receta.id}>
-                {imagen && (
-                  <img
-                    className={styles.recipeImagen}
-                    src={imagen}
-                    alt={`Fotografía de ${titulo}`}
-                    loading="lazy"
-                  />
-                )}
+                <div className={styles.recipeMedia}>
+                  {mostrarImagen ? (
+                    <img
+                      className={styles.recipeImagen}
+                      src={imagen}
+                      alt={`Fotografía de ${titulo}`}
+                      loading="lazy"
+                      onError={() => marcarImagenFallida(receta.id, imagen)}
+                    />
+                  ) : (
+                    <div className={styles.recipeSinImagen} aria-label={`Fotografía de ${titulo}`}>
+                      Imagen no disponible
+                    </div>
+                  )}
+                  {dificultad && (
+                    <span className={styles.recipeBadge}>{dificultad}</span>
+                  )}
+                </div>
+
                 <div className={styles.recipeContent}>
-                  <h2>
+                  <h2 className={styles.recipeTitle}>
                     <Link
                       className={styles.recipeTitleLink}
                       to={`/recetas/${encodeURIComponent(receta.id)}`}
@@ -171,12 +199,22 @@ function RecetarioPage() {
                       {titulo}
                     </Link>
                   </h2>
-                  <p>{receta.descripcion}</p>
-                  <span className={styles.recipeMeta}>
-                    {obtenerTiempoTotal(receta)} min · {receta.porciones} porciones ·{' '}
-                    {receta.dificultad} ·{' '}
-                    {receta.estado === 'publicada' ? 'Publicada' : 'Borrador'}
-                  </span>
+
+                  {receta.descripcion && (
+                    <p className={styles.recipeDescription}>{receta.descripcion}</p>
+                  )}
+
+                  <div className={styles.recipeMeta}>
+                    <span className={styles.metaChip}>{tiempoTotal} min</span>
+                    {receta.porciones != null && (
+                      <span className={styles.metaChip}>
+                        {receta.porciones} porciones
+                      </span>
+                    )}
+                    <span className={styles.metaChip}>
+                      {receta.estado === 'publicada' ? 'Publicada' : 'Borrador'}
+                    </span>
+                  </div>
                 </div>
               </li>
             )
