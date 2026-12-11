@@ -4,6 +4,7 @@ import Alerta from '@/features/recetario/components/Alerta/Alerta'
 import RecetaBtnNuevo from '@/features/recetario/components/RecetaBtnNuevo/RecetaBtnNuevo'
 import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
 import styles from './RecetarioPage.module.css'
+import filtroStyles from './RecetarioFiltros.module.css'
 
 function normalizarTexto(valor) {
   return String(valor ?? '')
@@ -33,26 +34,11 @@ function coincideDificultad(receta, filtroDificultad) {
   return normalizarTexto(receta?.dificultad) === normalizarTexto(filtroDificultad)
 }
 
-function coincideMomentoDia(receta, filtroMomento) {
-  if (filtroMomento === 'todos') return true
-  const campoMomento = normalizarTexto(
-    receta?.momentoDia ??
-      receta?.momentoDelDia ??
-      receta?.momento ??
-      receta?.ocasion ??
-      receta?.categoria ??
-      receta?.clasificacionTematica ??
-      '',
-  )
-  return campoMomento.includes(normalizarTexto(filtroMomento))
-}
-
 function RecetarioPage() {
   const { recetas, isLoading, error, cargarRecetas } = useRecetaEditor()
 
   const [filtroTiempo, setFiltroTiempo] = useState('todos')
   const [filtroDificultad, setFiltroDificultad] = useState('todas')
-  const [filtroMomento, setFiltroMomento] = useState('todos')
 
   useEffect(() => {
     cargarRecetas()
@@ -62,18 +48,16 @@ function RecetarioPage() {
     return recetas.filter(
       (receta) =>
         coincideTiempo(receta, filtroTiempo) &&
-        coincideDificultad(receta, filtroDificultad) &&
-        coincideMomentoDia(receta, filtroMomento),
+        coincideDificultad(receta, filtroDificultad),
     )
-  }, [recetas, filtroTiempo, filtroDificultad, filtroMomento])
+  }, [recetas, filtroTiempo, filtroDificultad])
 
   const hayFiltrosActivos =
-    filtroTiempo !== 'todos' || filtroDificultad !== 'todas' || filtroMomento !== 'todos'
+    filtroTiempo !== 'todos' || filtroDificultad !== 'todas'
 
   function limpiarFiltros() {
     setFiltroTiempo('todos')
     setFiltroDificultad('todas')
-    setFiltroMomento('todos')
   }
 
   return (
@@ -90,65 +74,52 @@ function RecetarioPage() {
       {isLoading && <p role="status">Cargando recetas...</p>}
 
       {!isLoading && !error && recetas.length > 0 && (
-        <div
-          aria-label="Filtros de recetas"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '0.75rem',
-            alignItems: 'center',
-            marginBottom: '1rem',
-          }}
-        >
-          <label>
-            Tiempo:{' '}
-            <select
-              value={filtroTiempo}
-              onChange={(e) => setFiltroTiempo(e.target.value)}
-            >
-              <option value="todos">Todos</option>
-              <option value="rapida">Hasta 30 min</option>
-              <option value="media">31 a 60 min</option>
-              <option value="larga">Más de 60 min</option>
-            </select>
-          </label>
+        <div className={filtroStyles.filtrosPanel} aria-label="Filtros de recetas">
+          <div className={filtroStyles.filtrosControles}>
+            <label className={filtroStyles.filtroGrupo}>
+              <span className={filtroStyles.filtroEtiqueta}>Tiempo</span>
+              <select
+                className={filtroStyles.filtroSelect}
+                value={filtroTiempo}
+                onChange={(e) => setFiltroTiempo(e.target.value)}
+              >
+                <option value="todos">Todos</option>
+                <option value="rapida">Hasta 30 min</option>
+                <option value="media">31 a 60 min</option>
+                <option value="larga">Más de 60 min</option>
+              </select>
+            </label>
 
-          <label>
-            Dificultad:{' '}
-            <select
-              value={filtroDificultad}
-              onChange={(e) => setFiltroDificultad(e.target.value)}
-            >
-              <option value="todas">Todas</option>
-              <option value="facil">Fácil</option>
-              <option value="media">Media</option>
-              <option value="dificil">Difícil</option>
-            </select>
-          </label>
+            <label className={filtroStyles.filtroGrupo}>
+              <span className={filtroStyles.filtroEtiqueta}>Dificultad</span>
+              <select
+                className={filtroStyles.filtroSelect}
+                value={filtroDificultad}
+                onChange={(e) => setFiltroDificultad(e.target.value)}
+              >
+                <option value="todas">Todas</option>
+                <option value="facil">Fácil</option>
+                <option value="media">Media</option>
+                <option value="dificil">Difícil</option>
+              </select>
+            </label>
+          </div>
 
-          <label>
-            Momento del día:{' '}
-            <select
-              value={filtroMomento}
-              onChange={(e) => setFiltroMomento(e.target.value)}
-            >
-              <option value="todos">Todos</option>
-              <option value="desayuno">Desayuno</option>
-              <option value="almuerzo">Almuerzo</option>
-              <option value="cena">Cena</option>
-              <option value="snack">Snack / Merienda</option>
-            </select>
-          </label>
+          <div className={filtroStyles.filtrosResumen}>
+            <span className={filtroStyles.contadorResultados}>
+              Mostrando {recetasFiltradas.length} de {recetas.length} recetas
+            </span>
 
-          {hayFiltrosActivos && (
-            <button type="button" onClick={limpiarFiltros}>
-              Limpiar filtros
-            </button>
-          )}
-
-          <span>
-            Mostrando {recetasFiltradas.length} de {recetas.length}
-          </span>
+            {hayFiltrosActivos && (
+              <button
+                type="button"
+                className={filtroStyles.botonLimpiar}
+                onClick={limpiarFiltros}
+              >
+                Limpiar filtros
+              </button>
+            )}
+          </div>
         </div>
       )}
 
@@ -164,7 +135,11 @@ function RecetarioPage() {
       {!isLoading && !error && recetas.length > 0 && recetasFiltradas.length === 0 && (
         <article className={styles.placeholderCard}>
           <p>No hay recetas que coincidan con los filtros seleccionados.</p>
-          <button type="button" onClick={limpiarFiltros}>
+          <button
+            type="button"
+            className={filtroStyles.botonLimpiar}
+            onClick={limpiarFiltros}
+          >
             Restablecer filtros
           </button>
         </article>
