@@ -30,7 +30,7 @@ export default function RecetaGaleria({ recetas, isLoading, error, empty }) {
     <section className={styles.galeria} aria-label="Galería de recetas">
       {recetas.map((receta, index) => (
         <RecetaTarjeta
-          key={receta.id ?? receta._id ?? `${receta.titulo}-${index}`}
+          key={receta.id ?? receta._id ?? `${receta.nombreReceta ?? receta.titulo ?? 'receta'}-${index}`}
           receta={receta}
         />
       ))}

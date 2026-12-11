@@ -9,7 +9,7 @@ function ModoCocinaPage() {
   const [navegacion, setNavegacion] = useState({ id, paso: 0 })
   const pasoActual = navegacion.id === id ? navegacion.paso : 0
   const estaFinalizado = pasos.length > 0 && pasoActual >= pasos.length
-  const titulo = receta?.nombre || receta?.titulo || 'Modo cocina'
+  const titulo = receta?.nombreReceta || receta?.nombre || receta?.titulo || 'Modo cocina'
 
   if (isLoading) {
     return (

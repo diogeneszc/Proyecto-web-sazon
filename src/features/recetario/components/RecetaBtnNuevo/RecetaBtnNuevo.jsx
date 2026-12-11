@@ -9,7 +9,7 @@ function RecetaBtnNuevo() {
 
   function handleClick() {
     if (!isAuthenticated) {
-      navigate('/login', { state: { from: location } })
+      navigate('/login', { state: { from: location.pathname } })
       return
     }
 

@@ -13,9 +13,15 @@ function useModoCocina(id) {
         .then((data) => {
           if (!isActive) return
 
-          const pasos = Array.isArray(data?.pasos)
-            ? data.pasos
-                .map((paso) => (typeof paso === 'string' ? paso : paso?.descripcion))
+          const pasosCrudos =
+            data?.pasos ?? data?.pasosPreparacion ?? data?.instrucciones
+          const pasos = Array.isArray(pasosCrudos)
+            ? pasosCrudos
+                .map((paso) =>
+                  typeof paso === 'string'
+                    ? paso
+                    : (paso?.descripcion ?? paso?.instruccion ?? paso?.texto),
+                )
                 .filter((descripcion) => typeof descripcion === 'string' && descripcion.trim())
             : []
 
