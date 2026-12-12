@@ -56,9 +56,9 @@
   flex-direction: column;
   min-width: 0;
   height: 100%;
-  border: 1px solid var(--color-header-border);
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
   border-radius: calc(var(--radius-lg) + var(--space-xs));
-  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   cursor: pointer;

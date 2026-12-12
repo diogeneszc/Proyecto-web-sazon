@@ -78,9 +78,9 @@
   min-width: 0;
   padding: var(--space-lg);
   border-radius: calc(var(--radius-lg) + var(--space-xs));
-  border: 1px solid var(--color-header-border);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-md);
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
+  background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-support-cacao) 7%, transparent);
 }
 
 .contenidoPrincipal,
@@ -107,7 +107,7 @@
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius-full);
   background-color: var(--color-bg-main);
-  border: 1px solid var(--color-header-border);
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 72%, var(--color-bg-main));
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: var(--text-sm);
@@ -121,7 +121,7 @@
   font-size: 1.05rem;
   line-height: 1.6;
   color: color-mix(in srgb, var(--color-text) 85%, var(--color-green-night));
-  border-left: 3px solid var(--color-sidebar-bg);
+  border-left: 3px solid color-mix(in srgb, var(--color-support-orange) 70%, var(--color-support-toast));
   padding-left: 0.875rem;
 }
 
@@ -159,23 +159,24 @@
   width: 100%;
 }
 
+/* Marco crema tipo recuerdo de cocina con sombra cálida */
 .imagenPrincipal {
   display: grid;
   align-items: center;
   justify-items: center;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-bg-secondary);
-  background-color: var(--color-bg-secondary);
-  box-shadow: var(--shadow-sm);
+  padding: var(--space-sm);
+  border-radius: calc(var(--radius-lg) + var(--space-xs));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 70%, var(--color-bg-main));
+  background-color: color-mix(in srgb, var(--color-bg-main) 65%, var(--color-bg-secondary));
+  box-shadow: 0 10px 25px color-mix(in srgb, var(--color-support-cacao) 10%, transparent);
 }
 
 .imagenPrincipal img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: var(--radius-md);
 }
 
 .imagenNoDisponible {
@@ -190,7 +191,7 @@
   gap: var(--space-md);
   min-width: 0;
   padding: var(--space-lg);
-  border: 1px solid var(--color-header-border);
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 70%, var(--color-bg-main));
   border-radius: var(--radius-lg);
   background-color: var(--color-bg-main);
 }
@@ -210,8 +211,8 @@
   min-width: 0;
   padding: var(--space-md);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-bg-secondary);
-  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 62%, var(--color-bg-main));
+  background-color: color-mix(in srgb, var(--color-surface) 78%, var(--color-bg-main));
   overflow-wrap: anywhere;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -241,6 +242,11 @@
   border-radius: var(--radius-full);
   background-color: color-mix(in srgb, var(--color-sidebar-bg) 14%, var(--color-bg-main));
   color: var(--color-sidebar-bg);
+}
+
+.iconoBadgeCalido {
+  background-color: color-mix(in srgb, var(--color-support-orange) 18%, var(--color-bg-main));
+  color: color-mix(in srgb, var(--color-support-orange) 70%, var(--color-support-cacao));
 }
 
 .iconoSvg {

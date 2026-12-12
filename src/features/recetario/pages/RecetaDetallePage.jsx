@@ -155,6 +155,7 @@ function RecetaDetallePage() {
       etiqueta: 'Cocción',
       icono: <IconoCoccion className={styles.iconoSvg} />,
       valor: formatearMinutos(receta?.tiempoCoccion ?? receta?.cookingTime),
+      acentoCalido: true,
     },
     {
       clave: 'porciones',
@@ -332,13 +333,17 @@ function RecetaDetallePage() {
                 className={styles.metadatos}
                 aria-label="Información de la receta"
               >
-                {metadatos.map(({ clave, etiqueta, icono, valor, anchoCompleto }) => (
+                {metadatos.map(({ clave, etiqueta, icono, valor, anchoCompleto, acentoCalido }) => (
                   <li
                     className={`${styles.metadato} ${anchoCompleto ? styles.metadatoAncho : ''}`}
                     key={clave}
                   >
                     <div className={styles.metadatoCabecera}>
-                      <span className={styles.iconoBadge}>{icono}</span>
+                      <span
+                        className={`${styles.iconoBadge} ${acentoCalido ? styles.iconoBadgeCalido : ''}`}
+                      >
+                        {icono}
+                      </span>
                       <span className={styles.etiquetaMetadato}>
                         {etiqueta}
                       </span>

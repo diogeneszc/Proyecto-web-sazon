@@ -18,7 +18,7 @@ function obtenerNombreIngrediente(ingrediente) {
 }
 
 function obtenerNombreProducto(producto) {
-  if (!producto || typeof producto !== 'object') return 'No asociado'
+  if (!producto || typeof producto !== 'object') return ''
 
   const nombre = producto.nombre ?? producto.nombreProducto ?? producto.name
   const marca = producto.marca ?? producto.brand
@@ -27,7 +27,7 @@ function obtenerNombreProducto(producto) {
     return `${nombre} · ${marca}`
   }
 
-  return nombre ?? marca ?? 'No asociado'
+  return nombre ?? marca ?? ''
 }
 
 function escalarCantidad(cantidad, factor) {
@@ -136,77 +136,74 @@ function RecetaIngredientes({
       )}
 
       {!isLoading && !error && !empty && (
-        <div className={styles.contenedorTabla}>
-          <table className={styles.tabla}>
-            <caption>
-              Marca cada ingrediente que ya tengas listo sobre tu mesa
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" className={styles.colCheck}>
-                  Listo
-                </th>
-                <th scope="col">Ingrediente</th>
-                <th scope="col">Cantidad</th>
-                <th scope="col">Producto Nutresa asociado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ingredientes.map((ingrediente, indice) => {
-                const nombre = obtenerNombreIngrediente(ingrediente)
-                const clave = String(ingrediente.id ?? `${nombre}-${indice}`)
-                const idCheck = `ingrediente-listo-${recetaId}-${indice}`
-                const estaListo = Boolean(marcados[clave])
-                const cantidadEscalada = escalarCantidad(
-                  ingrediente.cantidad ?? ingrediente.quantity,
-                  factorPorciones,
-                )
+        <div className={styles.libreta}>
+          <p className={styles.subtituloLibreta}>
+            Marca cada ingrediente que ya tengas listo sobre tu mesa
+          </p>
 
-                return (
-                  <tr
-                    key={clave}
-                    className={`${styles.filaIngrediente} ${estaListo ? styles.filaLista : ''}`}
+          <ul className={styles.listaLibreta} aria-label="Lista de ingredientes">
+            {ingredientes.map((ingrediente, indice) => {
+              const nombre = obtenerNombreIngrediente(ingrediente)
+              const clave = String(ingrediente.id ?? `${nombre}-${indice}`)
+              const idCheck = `ingrediente-listo-${recetaId}-${indice}`
+              const estaListo = Boolean(marcados[clave])
+              const cantidadEscalada = escalarCantidad(
+                ingrediente.cantidad ?? ingrediente.quantity,
+                factorPorciones,
+              )
+              const cantidadTexto =
+                formatoCantidad(
+                  cantidadEscalada,
+                  ingrediente.unidad ??
+                    ingrediente.unidadMedida ??
+                    ingrediente.unit,
+                ) || 'Al gusto'
+              const productoRecomendado = obtenerNombreProducto(
+                ingrediente.productoNutresa,
+              )
+
+              return (
+                <li
+                  key={clave}
+                  className={`${styles.filaIngrediente} ${estaListo ? styles.filaLista : ''}`}
+                >
+                  <label
+                    htmlFor={idCheck}
+                    className={styles.checkControl}
+                    aria-label={`Marcar ${nombre} como listo`}
                   >
-                    <td className={styles.celdaCheck}>
-                      <label
-                        htmlFor={idCheck}
-                        className={styles.checkControl}
-                        aria-label={`Marcar ${nombre} como listo`}
-                      >
-                        <input
-                          id={idCheck}
-                          type="checkbox"
-                          className={styles.checkNativo}
-                          checked={estaListo}
-                          onChange={() => alternarIngrediente(clave)}
-                        />
-                        <span
-                          className={`${styles.checkVisual} ${estaListo ? styles.checkVisualMarcado : ''}`}
-                          aria-hidden="true"
-                        >
-                          {estaListo ? '✓' : ''}
-                        </span>
-                      </label>
-                    </td>
-                    <td>
-                      <label htmlFor={idCheck} className={styles.nombreEtiqueta}>
-                        {nombre}
-                      </label>
-                    </td>
-                    <td className={styles.celdaCantidad}>
-                      {formatoCantidad(
-                        cantidadEscalada,
-                        ingrediente.unidad ??
-                          ingrediente.unidadMedida ??
-                          ingrediente.unit,
-                      ) || 'No especificada'}
-                    </td>
-                    <td>{obtenerNombreProducto(ingrediente.productoNutresa)}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+                    <input
+                      id={idCheck}
+                      type="checkbox"
+                      className={styles.checkNativo}
+                      checked={estaListo}
+                      onChange={() => alternarIngrediente(clave)}
+                    />
+                    <span
+                      className={`${styles.checkVisual} ${estaListo ? styles.checkVisualMarcado : ''}`}
+                      aria-hidden="true"
+                    >
+                      {estaListo ? '✓' : ''}
+                    </span>
+                  </label>
+
+                  <div className={styles.infoIngrediente}>
+                    <label htmlFor={idCheck} className={styles.nombreEtiqueta}>
+                      {nombre}
+                    </label>
+                    {productoRecomendado && (
+                      <span className={styles.badgeNutresa}>
+                        <span aria-hidden="true">★</span> Recomendado:{' '}
+                        {productoRecomendado}
+                      </span>
+                    )}
+                  </div>
+
+                  <span className={styles.cantidadBadge}>{cantidadTexto}</span>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       )}
     </section>
