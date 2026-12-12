@@ -6,12 +6,14 @@ import {
   IconoCoccion,
   IconoDificultad,
   IconoEstado,
+  IconoLapiz,
   IconoPorciones,
   IconoReloj,
 } from '@/features/recetario/components/IconosRecetario/IconosRecetario'
 import RecetaIngredientes from '@/features/recetario/components/RecetaIngredientes/RecetaIngredientes'
 import RecetaPasos from '@/features/recetario/components/RecetaPasos/RecetaPasos'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
+import { recetas as recetasBase } from '@/features/recetario/services/recetas'
 import { puedeEditarReceta } from '@/features/recetario/utils/permisosRecetario'
 import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
@@ -64,6 +66,22 @@ function obtenerNumeroPorciones(receta) {
     : null
 }
 
+function obtenerCategoriaReceta(receta) {
+  const directa = obtenerTexto(
+    receta?.clasificacionTematica ??
+      receta?.clasificacion ??
+      receta?.categoria ??
+      receta?.theme,
+    '',
+  )
+  if (directa) return directa
+
+  const recetaSemilla = recetasBase.find(
+    (item) => String(item.id) === String(receta?.id),
+  )
+  return obtenerTexto(recetaSemilla?.categoria, 'Cocina tradicional')
+}
+
 function RecetaDetallePage() {
   const { id } = useParams()
   const { isAuthenticated, user, token } = useAuth()
@@ -72,11 +90,14 @@ function RecetaDetallePage() {
   const [ajustePorciones, setAjustePorciones] = useState({ id: null, valor: null })
 
   const puedeEditar = puedeEditarReceta(user, { isAuthenticated, token })
+  const recetaDisponible = !isLoading && !error && !empty && Boolean(receta)
 
   const titulo = obtenerTexto(
     receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre ?? receta?.title,
     'Receta sin título',
   )
+  const descripcion = obtenerTexto(receta?.descripcion ?? receta?.resumen, '')
+  const categoria = receta ? obtenerCategoriaReceta(receta) : ''
   const imagen = obtenerTexto(
     receta?.imagenPrincipal ??
       receta?.imagenUrl ??
@@ -209,13 +230,23 @@ function RecetaDetallePage() {
 
   return (
     <div className={styles.detalle}>
-      <nav className={styles.barraSuperior} aria-label="Navegación de retorno">
+      <nav className={styles.barraSuperior} aria-label="Navegación y gestión de receta">
         <Link
           className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
           to="/recetario"
         >
           ← Volver al recetario
         </Link>
+
+        {recetaDisponible && puedeEditar && (
+          <Link
+            className={styles.botonEditarSutil}
+            to={`/recetas/${encodeURIComponent(id)}/editar`}
+          >
+            <IconoLapiz className={styles.iconoEditar} />
+            <span>Editar receta</span>
+          </Link>
+        )}
       </nav>
 
       {isLoading && (
@@ -236,48 +267,23 @@ function RecetaDetallePage() {
         </p>
       )}
 
-      {!isLoading && !error && !empty && receta && (
+      {recetaDisponible && (
         <section className={styles.seccion} aria-label={`Receta: ${titulo}`}>
           <article className={styles.contenidoPrincipal}>
             <div className={styles.encabezado}>
               <div className={styles.encabezadoMeta}>
                 <EtiquetaDificultad dificultad={dificultadCruda} tamano="md" />
+                {categoria && (
+                  <span className={styles.chipCategoria}>{categoria}</span>
+                )}
               </div>
+
               <h1>{titulo}</h1>
-              {receta.descripcion || receta.resumen ? (
-                <p>{obtenerTexto(receta.descripcion ?? receta.resumen)}</p>
+
+              {descripcion ? (
+                <p className={styles.entradilla}>{descripcion}</p>
               ) : null}
-
-              <nav className={styles.acciones} aria-label="Acciones de receta">
-                <Link
-                  className={`${botonesStyles.boton} ${botonesStyles.botonPrimario}`}
-                  to={`/recetas/${encodeURIComponent(id)}/cocina`}
-                >
-                  Iniciar modo cocina
-                </Link>
-                {puedeEditar && (
-                  <Link
-                    className={`${botonesStyles.boton} ${botonesStyles.botonSecundario}`}
-                    to={`/recetas/${encodeURIComponent(id)}/editar`}
-                  >
-                    Editar receta
-                  </Link>
-                )}
-              </nav>
             </div>
-
-            <section className={styles.seccionContenido}>
-              <h2>Clasificación temática</h2>
-              <p>
-                {obtenerTexto(
-                  receta.clasificacionTematica ??
-                    receta.clasificacion ??
-                    receta.categoria ??
-                    receta.theme,
-                  'Sin clasificación',
-                )}
-              </p>
-            </section>
 
             <RecetaIngredientes
               recetaId={id}
@@ -299,9 +305,9 @@ function RecetaDetallePage() {
             ) : null}
           </article>
 
-          <section
+          <aside
             className={styles.panelLateral}
-            aria-label="Imagen y datos de la receta"
+            aria-label="Imagen, datos y acción principal de la receta"
           >
             <div className={styles.imagenPrincipal}>
               {mostrarImagen ? (
@@ -342,7 +348,14 @@ function RecetaDetallePage() {
                 ))}
               </ul>
             </section>
-          </section>
+
+            <Link
+              className={`${botonesStyles.boton} ${botonesStyles.botonPrimario} ${botonesStyles.botonTactil} ${styles.botonCocinaLateral}`}
+              to={`/recetas/${encodeURIComponent(id)}/cocina`}
+            >
+              Iniciar modo cocina
+            </Link>
+          </aside>
         </section>
       )}
     </div>

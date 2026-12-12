@@ -11,6 +11,7 @@ export const recetas = [
     tiempoCoccion: 20,
     porciones: 4,
     dificultad: 'facil',
+    categoria: 'Desayunos colombianos',
     estado: 'publicada',
     ingredientes: [
       {
@@ -104,6 +105,7 @@ export const recetas = [
     tiempoCoccion: 70,
     porciones: 6,
     dificultad: 'media',
+    categoria: 'Sopas tradicionales',
     estado: 'publicada',
     pasos: [
       {
@@ -176,6 +178,7 @@ export const recetas = [
     tiempoCoccion: 20,
     porciones: 4,
     dificultad: 'facil',
+    categoria: 'Entradas y pasabocas',
     estado: 'publicada',
     pasos: [
       {
@@ -246,6 +249,7 @@ export const recetas = [
     tiempoCoccion: 35,
     porciones: 5,
     dificultad: 'media',
+    categoria: 'Acompañamientos costeños',
     estado: 'publicada',
     pasos: [
       {
@@ -315,6 +319,7 @@ export const recetas = [
     tiempoCoccion: 25,
     porciones: 8,
     dificultad: 'media',
+    categoria: 'Antojos tradicionales',
     estado: 'publicada',
     pasos: [
       {

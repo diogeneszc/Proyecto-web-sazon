@@ -24,6 +24,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-sm);
   width: 100%;
 }
@@ -34,13 +35,39 @@
   font-size: var(--text-sm);
 }
 
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
+.botonEditarSutil {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-xs);
-  width: 100%;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 2.35rem;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--color-sidebar-bg) 50%, var(--color-header-border));
+  background-color: var(--color-surface);
+  color: var(--color-green-night);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.botonEditarSutil:hover {
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 10%, var(--color-surface));
+  border-color: var(--color-sidebar-bg);
+  color: var(--color-sidebar-bg);
+  transform: translateY(-1px);
+}
+
+.iconoEditar {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
 }
 
 .seccion {
@@ -74,7 +101,30 @@
   gap: var(--space-sm);
 }
 
-.encabezado p,
+.chipCategoria {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-header-border);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.entradilla {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-text) 85%, var(--color-green-night));
+  border-left: 3px solid var(--color-sidebar-bg);
+  padding-left: 0.875rem;
+}
+
 .seccionContenido p {
   font-family: var(--font-body);
   line-height: 1.6;
@@ -103,6 +153,10 @@
 
 .panelLateral {
   gap: var(--space-md);
+}
+
+.botonCocinaLateral {
+  width: 100%;
 }
 
 .imagenPrincipal {

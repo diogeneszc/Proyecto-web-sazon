@@ -58,3 +58,13 @@ export function IconoEstado({ className = '' }) {
     </svg>
   )
 }
+
+export function IconoLapiz({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M16.5 4.5a2.12 2.12 0 0 1 3 3L8.5 18.5 4 20l1.5-4.5L16.5 4.5Z" />
+      <path d="M14.5 6.5l3 3" />
+    </svg>
+  )
+}
+
