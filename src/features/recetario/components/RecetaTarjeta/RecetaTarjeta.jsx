@@ -1,15 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import EtiquetaDificultad from '@/features/recetario/components/EtiquetaDificultad/EtiquetaDificultad'
 import styles from './RecetaTarjeta.module.css'
 
-const DIFICULTAD_ETIQUETAS = {
-  facil: 'Fácil',
-  media: 'Media',
-  dificil: 'Difícil',
-}
-
 /**
- * Tarjeta de receta con imagen y título interactivo hacia la vista detallada.
+ * Tarjeta de receta con imagen, etiqueta de dificultad por color y navegación en toda la ficha.
  *
  * @param {{ receta: Record<string, unknown> }} props
  */
@@ -31,8 +26,6 @@ export default function RecetaTarjeta({ receta = {} }) {
   const tiempoCoccion = receta.tiempoCoccion
   const porciones = receta.porciones ?? receta.raciones
   const dificultadCruda = receta.dificultad ?? receta.nivelDificultad ?? ''
-  const dificultad =
-    DIFICULTAD_ETIQUETAS[String(dificultadCruda).toLowerCase()] ?? dificultadCruda
   const momentoDelDia = receta.momentoDelDia ?? receta.momentoDia ?? receta.momento ?? ''
 
   const mostrarImagen = Boolean(imagenUrl) && imagenFallida !== imagenUrl
@@ -55,6 +48,11 @@ export default function RecetaTarjeta({ receta = {} }) {
             Imagen no disponible
           </div>
         )}
+        <EtiquetaDificultad
+          dificultad={dificultadCruda}
+          tamano="sm"
+          className={styles.insigniaDificultad}
+        />
       </figure>
 
       <div className={styles.contenido}>
@@ -79,12 +77,6 @@ export default function RecetaTarjeta({ receta = {} }) {
             <div className={styles.dato}>
               <dt>Porciones</dt>
               <dd>{porciones}</dd>
-            </div>
-          )}
-          {dificultad && (
-            <div className={styles.dato}>
-              <dt>Dificultad</dt>
-              <dd>{dificultad}</dd>
             </div>
           )}
           {momentoDelDia && (

@@ -24,16 +24,15 @@
 }
 
 .etiqueta {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-green-night);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
 }
 
 .estadoTexto {
   margin: 0;
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
@@ -44,14 +43,14 @@
   justify-content: center;
   align-self: flex-start;
   padding: var(--space-xs) var(--space-md);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   background-color: var(--color-surface);
   border: 1px solid var(--color-header-border);
   font-family: var(--font-mono);
   font-size: var(--text-2xl);
   font-weight: 700;
   color: var(--color-green-night);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 .barra {

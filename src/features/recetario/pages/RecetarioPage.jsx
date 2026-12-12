@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Alerta from '@/features/recetario/components/Alerta/Alerta'
+import EtiquetaDificultad from '@/features/recetario/components/EtiquetaDificultad/EtiquetaDificultad'
 import RecetaBtnNuevo from '@/features/recetario/components/RecetaBtnNuevo/RecetaBtnNuevo'
 import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
 import styles from './RecetarioPage.module.css'
@@ -32,12 +33,6 @@ function coincideTiempo(receta, filtroTiempo) {
 function coincideDificultad(receta, filtroDificultad) {
   if (filtroDificultad === 'todas') return true
   return normalizarTexto(receta?.dificultad) === normalizarTexto(filtroDificultad)
-}
-
-const DIFICULTAD_ETIQUETAS = {
-  facil: 'Fácil',
-  media: 'Media',
-  dificil: 'Difícil',
 }
 
 function RecetarioPage() {
@@ -164,9 +159,6 @@ function RecetarioPage() {
               receta.imagenUrl ?? receta.imagenPrincipal ?? receta.imagen ?? receta.urlImagen
             const mostrarImagen =
               Boolean(imagen) && imagenesFallidas[receta.id] !== imagen
-            const dificultad =
-              DIFICULTAD_ETIQUETAS[normalizarTexto(receta.dificultad)] ??
-              receta.dificultad
             const tiempoTotal = obtenerTiempoTotal(receta)
 
             return (
@@ -190,9 +182,11 @@ function RecetarioPage() {
                         Imagen no disponible
                       </div>
                     )}
-                    {dificultad && (
-                      <span className={styles.recipeBadge}>{dificultad}</span>
-                    )}
+                    <EtiquetaDificultad
+                      dificultad={receta.dificultad}
+                      tamano="sm"
+                      className={styles.recipeBadge}
+                    />
                   </div>
 
                   <div className={styles.recipeContent}>

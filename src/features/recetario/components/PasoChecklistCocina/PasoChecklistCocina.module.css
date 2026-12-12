@@ -7,7 +7,7 @@
   display: grid;
   gap: var(--space-xs);
   padding: var(--space-md);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background-color: var(--color-bg-main);
   border: 1px solid var(--color-header-border);
 }
@@ -23,6 +23,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-lg);
+  font-weight: 600;
   color: var(--color-green-night);
 }
 
@@ -34,9 +35,9 @@
   border-radius: var(--radius-full);
   background-color: var(--color-bg-secondary);
   color: var(--color-green-night);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .porcentajeCompleto {
@@ -46,8 +47,9 @@
 
 .resumenProgreso {
   margin: 0;
+  font-family: var(--font-body);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-text-muted);
 }
 

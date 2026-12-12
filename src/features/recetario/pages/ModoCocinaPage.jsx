@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import CelebracionCocina from '@/features/recetario/components/CelebracionCocina/CelebracionCocina'
+import EtiquetaDificultad from '@/features/recetario/components/EtiquetaDificultad/EtiquetaDificultad'
 import PasoChecklistCocina from '@/features/recetario/components/PasoChecklistCocina/PasoChecklistCocina'
 import TemporizadorCocina from '@/features/recetario/components/TemporizadorCocina/TemporizadorCocina'
 import useModoCocina from '@/features/recetario/hooks/useModoCocina'
@@ -144,12 +145,20 @@ function ModoCocinaPage() {
         <p className={styles.estadoError} role="alert">
           No se pudo cargar la receta: {error}
         </p>
-        <Link
-          className={styles.enlaceVolver}
-          to={`/recetas/${encodeURIComponent(id)}`}
-        >
-          ← Volver al detalle
-        </Link>
+        <nav className={styles.barraSuperior} aria-label="Navegación de retorno">
+          <Link
+            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+            to="/recetario"
+          >
+            ← Volver al recetario
+          </Link>
+          <Link
+            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+            to={`/recetas/${encodeURIComponent(id)}`}
+          >
+            Ver detalle
+          </Link>
+        </nav>
       </section>
     )
   }
@@ -161,12 +170,20 @@ function ModoCocinaPage() {
         <p className={styles.estado}>
           Esta receta aún no tiene pasos de preparación.
         </p>
-        <Link
-          className={styles.enlaceVolver}
-          to={`/recetas/${encodeURIComponent(id)}`}
-        >
-          ← Volver al detalle
-        </Link>
+        <nav className={styles.barraSuperior} aria-label="Navegación de retorno">
+          <Link
+            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+            to="/recetario"
+          >
+            ← Volver al recetario
+          </Link>
+          <Link
+            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+            to={`/recetas/${encodeURIComponent(id)}`}
+          >
+            Ver detalle
+          </Link>
+        </nav>
       </section>
     )
   }
@@ -174,15 +191,29 @@ function ModoCocinaPage() {
   return (
     <section className={styles.pagina} aria-label={`Modo cocina: ${titulo}`}>
       <header className={styles.cabecera}>
-        <Link
-          className={styles.enlaceVolver}
-          to={`/recetas/${encodeURIComponent(id)}`}
-        >
-          ← Volver al detalle
-        </Link>
+        <nav className={styles.barraSuperior} aria-label="Navegación de retorno">
+          <Link
+            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+            to="/recetario"
+          >
+            ← Volver al recetario
+          </Link>
+          <Link
+            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+            to={`/recetas/${encodeURIComponent(id)}`}
+          >
+            Ver detalle
+          </Link>
+        </nav>
 
         <div className={styles.titular}>
-          <span className={styles.etiquetaModo}>🍳 Modo cocina guiado</span>
+          <div className={styles.etiquetasCabecera}>
+            <span className={styles.etiquetaModo}>🍳 Modo cocina guiado</span>
+            <EtiquetaDificultad
+              dificultad={receta?.dificultad ?? receta?.difficulty}
+              tamano="sm"
+            />
+          </div>
           <h1>{titulo}</h1>
         </div>
 
