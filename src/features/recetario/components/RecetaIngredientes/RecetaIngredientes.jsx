@@ -187,19 +187,18 @@ function RecetaIngredientes({
                     </span>
                   </label>
 
-                  <div className={styles.infoIngrediente}>
-                    <label htmlFor={idCheck} className={styles.nombreEtiqueta}>
-                      {nombre}
-                    </label>
-                    {productoRecomendado && (
-                      <span className={styles.badgeNutresa}>
-                        <span aria-hidden="true">★</span> Recomendado:{' '}
-                        {productoRecomendado}
-                      </span>
-                    )}
-                  </div>
+                  <label htmlFor={idCheck} className={styles.nombreEtiqueta}>
+                    {nombre}
+                  </label>
 
                   <span className={styles.cantidadBadge}>{cantidadTexto}</span>
+
+                  {productoRecomendado && (
+                    <span className={styles.badgeNutresa}>
+                      <span aria-hidden="true">★</span> Recomendado:{' '}
+                      {productoRecomendado}
+                    </span>
+                  )}
                 </li>
               )
             })}

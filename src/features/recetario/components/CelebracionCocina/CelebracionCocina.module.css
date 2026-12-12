@@ -75,21 +75,23 @@
 .resumenLogro {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-sm);
+  gap: 0.45rem;
 }
 
 .metrica {
   display: grid;
-  gap: var(--space-xs);
-  padding: var(--space-md) var(--space-sm);
+  gap: 0.2rem;
+  padding: 0.65rem 0.35rem;
   border-radius: var(--radius-lg);
   background-color: var(--color-bg-main);
   border: 1px solid var(--color-header-border);
+  min-width: 0;
 }
 
 .metrica strong {
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xl);
   color: var(--color-green-night);
 }
 
@@ -97,14 +99,16 @@
   font-family: var(--font-display);
   font-size: var(--text-xs);
   font-weight: 500;
+  line-height: 1.25;
   color: var(--color-text-muted);
+  overflow-wrap: break-word;
 }
 
 .calificacion {
   display: grid;
   justify-items: center;
   gap: var(--space-sm);
-  padding: var(--space-md);
+  padding: var(--space-md) var(--space-sm);
   border-radius: var(--radius-md);
   background-color: var(--color-bg-main);
   border: 1px solid var(--color-header-border);
@@ -112,21 +116,21 @@
 
 .estrellas {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: var(--space-sm);
+  gap: 0.35rem;
 }
 
 .estrella {
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: var(--radius-full);
   border: 2px solid var(--color-header-border);
   background-color: var(--color-surface);
   color: var(--color-text-muted);
-  font-size: var(--text-2xl);
+  cursor: pointer;
   touch-action: manipulation;
   transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
@@ -142,8 +146,8 @@
 }
 
 .iconoEstrella {
-  width: 1.55rem;
-  height: 1.55rem;
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .accionesCompartir {
@@ -168,6 +172,36 @@
 @media (min-width: 768px) {
   .celebracion {
     padding: var(--space-xl);
+  }
+
+  .resumenLogro {
+    gap: var(--space-sm);
+  }
+
+  .metrica {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .metrica strong {
+    font-size: var(--text-2xl);
+  }
+
+  .calificacion {
+    padding: var(--space-md);
+  }
+
+  .estrellas {
+    gap: var(--space-sm);
+  }
+
+  .estrella {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .iconoEstrella {
+    width: 1.55rem;
+    height: 1.55rem;
   }
 
   .accionesFinales {

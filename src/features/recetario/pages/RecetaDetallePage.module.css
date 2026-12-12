@@ -13,10 +13,10 @@
 .detalle {
   display: grid;
   justify-items: start;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   width: 100%;
   min-width: 0;
-  padding: var(--space-md);
+  padding: 0;
   animation: detalleEntrada 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -33,7 +33,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 0.45rem;
 }
 
 .botonVolver {
@@ -47,7 +47,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  min-height: 2.35rem;
+  min-height: 2.4rem;
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius-full);
   border: 1px solid color-mix(in srgb, var(--color-sidebar-bg) 50%, var(--color-header-border));
@@ -83,7 +83,7 @@
   gap: var(--space-lg);
   width: 100%;
   min-width: 0;
-  padding: var(--space-lg);
+  padding: var(--space-md);
   border-radius: calc(var(--radius-lg) + var(--space-xs));
   border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
   background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
@@ -98,7 +98,7 @@
   align-content: start;
   gap: var(--space-md);
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .encabezadoMeta {
@@ -155,10 +155,11 @@
   display: grid;
   gap: var(--space-sm);
   padding-left: var(--space-lg);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .panelLateral {
+  order: -1;
   gap: var(--space-md);
 }
 
@@ -190,14 +191,14 @@
   padding: var(--space-lg);
   color: var(--color-text-muted);
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .tarjetaMetadatos {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   min-width: 0;
-  padding: var(--space-lg);
+  padding: var(--space-md);
   border: 1px solid color-mix(in srgb, var(--color-header-border) 70%, var(--color-bg-main));
   border-radius: var(--radius-lg);
   background-color: var(--color-bg-main);
@@ -214,13 +215,13 @@
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: var(--space-sm);
+  gap: 0.45rem;
   min-width: 0;
-  padding: var(--space-md);
+  padding: 0.75rem;
   border-radius: var(--radius-lg);
   border: 1px solid color-mix(in srgb, var(--color-header-border) 62%, var(--color-bg-main));
   background-color: color-mix(in srgb, var(--color-surface) 78%, var(--color-bg-main));
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -229,22 +230,24 @@
   box-shadow: var(--shadow-sm);
 }
 
-.metadatoAncho {
+.metadatoAncho,
+.metadatoAnchoMovil {
   grid-column: 1 / -1;
 }
 
 .metadatoCabecera {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: 0.4rem;
   min-width: 0;
+  width: 100%;
 }
 
 .iconoBadge {
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.65rem;
+  height: 1.65rem;
   flex-shrink: 0;
   border-radius: var(--radius-full);
   background-color: color-mix(in srgb, var(--color-sidebar-bg) 14%, var(--color-bg-main));
@@ -257,8 +260,8 @@
 }
 
 .iconoSvg {
-  width: 1rem;
-  height: 1rem;
+  width: 0.95rem;
+  height: 0.95rem;
 }
 
 .etiquetaMetadato {
@@ -266,6 +269,7 @@
   color: var(--color-text-muted);
   font-size: var(--text-xs);
   font-weight: 500;
+  line-height: 1.25;
 }
 
 .valorMetadato {
@@ -274,13 +278,14 @@
   color: var(--color-green-night);
   font-size: var(--text-base);
   font-weight: 600;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .selectorPorciones {
-  display: grid;
-  gap: var(--space-xs);
-  justify-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
 }
 
 .controlesPorciones {
@@ -296,8 +301,8 @@
 .botonPorcion {
   display: grid;
   place-items: center;
-  width: 1.85rem;
-  height: 1.85rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: var(--radius-full);
   background-color: var(--color-sidebar-bg);
   color: var(--color-sidebar-text);
@@ -323,6 +328,7 @@
   min-width: 1.5rem;
   text-align: center;
   font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-base);
   font-weight: 700;
   color: var(--color-green-night);
@@ -357,7 +363,7 @@
 @media (min-width: 768px) {
   .detalle {
     gap: var(--space-xl);
-    padding: var(--space-lg);
+    padding: var(--space-md);
   }
 
   .seccion {
@@ -366,16 +372,33 @@
     gap: var(--space-xl);
     padding: var(--space-xl);
   }
+
+  .panelLateral {
+    order: 0;
+  }
+
+  .tarjetaMetadatos {
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .metadato {
+    padding: var(--space-md);
+  }
 }
 
 @media (min-width: 1024px) {
   .detalle {
-    padding: var(--space-xl);
+    padding: var(--space-lg);
+  }
+
+  .metadatoAnchoMovil {
+    grid-column: auto;
   }
 }
 
 @media (min-width: 1280px) {
   .detalle {
-    padding: var(--space-2xl);
+    padding: var(--space-xl);
   }
 }

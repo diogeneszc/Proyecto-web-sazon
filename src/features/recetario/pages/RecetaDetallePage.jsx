@@ -157,6 +157,7 @@ function RecetaDetallePage() {
       clave: 'porciones',
       etiqueta: 'Porciones',
       icono: <IconoPorciones className={styles.iconoSvg} />,
+      anchoMovil: true,
       valor:
         porcionesSeleccionadas != null ? (
           <div className={styles.selectorPorciones}>
@@ -204,6 +205,7 @@ function RecetaDetallePage() {
       clave: 'dificultad',
       etiqueta: 'Dificultad',
       icono: <IconoDificultad className={styles.iconoSvg} />,
+      anchoMovil: !puedeEditar,
       valor: dificultadCruda ? (
         <EtiquetaDificultad dificultad={dificultadCruda} tamano="sm" />
       ) : (
@@ -355,9 +357,9 @@ function RecetaDetallePage() {
                 className={styles.metadatos}
                 aria-label="Información de la receta"
               >
-                {metadatos.map(({ clave, etiqueta, icono, valor, anchoCompleto, acentoCalido }) => (
+                {metadatos.map(({ clave, etiqueta, icono, valor, anchoCompleto, anchoMovil, acentoCalido }) => (
                   <li
-                    className={`${styles.metadato} ${anchoCompleto ? styles.metadatoAncho : ''}`}
+                    className={`${styles.metadato} ${anchoCompleto ? styles.metadatoAncho : ''} ${anchoMovil ? styles.metadatoAnchoMovil : ''}`.trim()}
                     key={clave}
                   >
                     <div className={styles.metadatoCabecera}>

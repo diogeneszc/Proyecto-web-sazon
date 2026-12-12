@@ -93,7 +93,8 @@
   align-items: center;
   gap: var(--space-sm);
   overflow-x: auto;
-  padding: 0.15rem 0.1rem var(--space-xs);
+  scroll-snap-type: x proximity;
+  padding: 0.15rem var(--space-md) var(--space-xs) 0.1rem;
   scrollbar-width: none;
 }
 
@@ -103,10 +104,11 @@
 
 .categoriaRapidaBtn {
   flex: 0 0 auto;
+  scroll-snap-align: start;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 2.35rem;
+  min-height: 2.5rem;
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-full);
   border: 1px solid color-mix(in srgb, var(--color-header-border) 74%, var(--color-bg-main));

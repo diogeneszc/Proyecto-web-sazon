@@ -24,8 +24,8 @@
 }
 
 .flotante {
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.65rem;
+  height: 2.65rem;
   padding: 0;
   border: 1px solid color-mix(in srgb, var(--color-surface) 74%, var(--color-header-border));
   background: color-mix(in srgb, var(--color-surface) 84%, transparent);
@@ -33,6 +33,13 @@
   -webkit-backdrop-filter: blur(8px);
   color: color-mix(in srgb, var(--color-text-main) 78%, var(--color-support-cacao));
   box-shadow: 0 4px 12px color-mix(in srgb, var(--color-text-main) 14%, transparent);
+}
+
+@media (min-width: 768px) {
+  .flotante {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
 }
 
 .flotante:hover {

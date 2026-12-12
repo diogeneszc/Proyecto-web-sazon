@@ -258,7 +258,7 @@ function ModoCocinaPage() {
 
   return (
     <section
-      className={`${styles.pagina} ${claseEscala}`}
+      className={`${styles.pagina} ${claseEscala} ${temporizadoresFlotantes.length > 0 ? styles.paginaConFlotante : ''}`.trim()}
       aria-label={`Modo cocina: ${titulo}`}
     >
       <header className={styles.cabecera}>
