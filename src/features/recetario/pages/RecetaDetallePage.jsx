@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '@/core/context/useAuth'
 import BotonFavoritoReceta from '@/features/recetario/components/BotonFavoritoReceta/BotonFavoritoReceta'
+import EstrellasReceta from '@/features/recetario/components/EstrellasReceta/EstrellasReceta'
 import EtiquetaDificultad from '@/features/recetario/components/EtiquetaDificultad/EtiquetaDificultad'
 import {
   IconoCoccion,
@@ -15,6 +16,7 @@ import RecetaIngredientes from '@/features/recetario/components/RecetaIngredient
 import RecetaPasos from '@/features/recetario/components/RecetaPasos/RecetaPasos'
 import useFavoritosRecetas from '@/features/recetario/hooks/useFavoritosRecetas'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
+import useResenasRecetas from '@/features/recetario/hooks/useResenasRecetas'
 import { obtenerCategoriaReceta } from '@/features/recetario/utils/obtenerCategoriaReceta'
 import { puedeEditarReceta } from '@/features/recetario/utils/permisosRecetario'
 import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
@@ -74,6 +76,7 @@ function RecetaDetallePage() {
   const { receta, isLoading, error, empty } = useRecetaDetalle(id)
   const { esFavorita, estaGuardada, alternarFavorita, alternarGuardada } =
     useFavoritosRecetas()
+  const { obtenerResumen } = useResenasRecetas()
   const [imagenFallida, setImagenFallida] = useState('')
   const [ajustePorciones, setAjustePorciones] = useState({ id: null, valor: null })
 
@@ -81,6 +84,9 @@ function RecetaDetallePage() {
   const recetaDisponible = !isLoading && !error && !empty && Boolean(receta)
   const favorita = recetaDisponible ? esFavorita(receta.id ?? id) : false
   const guardada = recetaDisponible ? estaGuardada(receta.id ?? id) : false
+  const resumenResenas = recetaDisponible
+    ? obtenerResumen({ ...receta, id: receta.id ?? id })
+    : { promedio: 0, total: 0 }
 
   const titulo = obtenerTexto(
     receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre ?? receta?.title,
@@ -287,6 +293,12 @@ function RecetaDetallePage() {
                 {categoria && (
                   <span className={styles.chipCategoria}>{categoria}</span>
                 )}
+                <EstrellasReceta
+                  promedio={resumenResenas.promedio}
+                  total={resumenResenas.total}
+                  tamano="md"
+                  mostrarTextoResenas
+                />
               </div>
 
               <h1>{titulo}</h1>

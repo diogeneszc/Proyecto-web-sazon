@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Alerta from '@/features/recetario/components/Alerta/Alerta'
 import BotonFavoritoReceta from '@/features/recetario/components/BotonFavoritoReceta/BotonFavoritoReceta'
+import EstrellasReceta from '@/features/recetario/components/EstrellasReceta/EstrellasReceta'
 import EtiquetaDificultad from '@/features/recetario/components/EtiquetaDificultad/EtiquetaDificultad'
 import {
   IconoCorazon,
@@ -17,6 +18,7 @@ import {
 import RecetaBtnNuevo from '@/features/recetario/components/RecetaBtnNuevo/RecetaBtnNuevo'
 import useFavoritosRecetas from '@/features/recetario/hooks/useFavoritosRecetas'
 import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
+import useResenasRecetas from '@/features/recetario/hooks/useResenasRecetas'
 import { obtenerCategoriaReceta } from '@/features/recetario/utils/obtenerCategoriaReceta'
 import styles from './RecetarioPage.module.css'
 import filtroStyles from './RecetarioFiltros.module.css'
@@ -94,6 +96,7 @@ function RecetarioPage() {
     alternarFavorita,
     alternarGuardada,
   } = useFavoritosRecetas()
+  const { obtenerResumen } = useResenasRecetas()
 
   const [filtroTiempo, setFiltroTiempo] = useState('todos')
   const [filtroDificultad, setFiltroDificultad] = useState('todas')
@@ -275,6 +278,7 @@ function RecetarioPage() {
             const tiempoTotal = obtenerTiempoTotal(receta)
             const favorita = esFavorita(receta.id)
             const guardada = estaGuardada(receta.id)
+            const { promedio, total: totalResenas } = obtenerResumen(receta)
 
             return (
               <li className={styles.recipeCard} key={receta.id}>
@@ -327,6 +331,12 @@ function RecetarioPage() {
                     {categoria && (
                       <span className={styles.recipeCategoryPill}>{categoria}</span>
                     )}
+
+                    <EstrellasReceta
+                      promedio={promedio}
+                      total={totalResenas}
+                      tamano="sm"
+                    />
 
                     {receta.descripcion && (
                       <p className={styles.recipeDescription}>{receta.descripcion}</p>

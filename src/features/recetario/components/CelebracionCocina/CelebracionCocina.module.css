@@ -138,7 +138,12 @@
 
 .estrellaActiva {
   border-color: var(--color-support-toast);
-  color: var(--color-support-orange);
+  color: color-mix(in srgb, var(--color-support-toast) 38%, var(--color-support-yellow));
+}
+
+.iconoEstrella {
+  width: 1.55rem;
+  height: 1.55rem;
 }
 
 .accionesCompartir {

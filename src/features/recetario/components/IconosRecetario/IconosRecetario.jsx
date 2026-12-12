@@ -246,6 +246,35 @@ export function IconoCelebracion({ className = '' }) {
   )
 }
 
+export function IconoEstrella({ className = '', estado = 'llena', clipId = '' }) {
+  const estrellaPath =
+    'M12 3.4c.38 0 .73.22.9.56l2.06 4.18 4.61.67c.82.12 1.15 1.13.55 1.71l-3.34 3.25.79 4.59c.14.82-.72 1.44-1.45 1.06L12 17.25l-4.12 2.17c-.73.38-1.59-.24-1.45-1.06l.79-4.59-3.34-3.25c-.6-.58-.27-1.59.55-1.71l4.61-.67 2.06-4.18c.17-.34.52-.56.9-.56Z'
+
+  if (estado === 'media' && clipId) {
+    return (
+      <svg {...baseProps(className)}>
+        <defs>
+          <clipPath id={clipId}>
+            <rect x="0" y="0" width="12" height="24" />
+          </clipPath>
+        </defs>
+        <path d={estrellaPath} fill="none" />
+        <path d={estrellaPath} fill="currentColor" clipPath={`url(#${clipId})`} />
+      </svg>
+    )
+  }
+
+  return (
+    <svg
+      {...baseProps(className)}
+      fill={estado === 'llena' ? 'currentColor' : 'none'}
+    >
+      <path d={estrellaPath} />
+    </svg>
+  )
+}
+
+
 
 
 

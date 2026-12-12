@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { IconoCelebracion } from '@/features/recetario/components/IconosRecetario/IconosRecetario'
+import {
+  IconoCelebracion,
+  IconoEstrella,
+} from '@/features/recetario/components/IconosRecetario/IconosRecetario'
+import useResenasRecetas from '@/features/recetario/hooks/useResenasRecetas'
 import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from './CelebracionCocina.module.css'
 
@@ -26,9 +30,15 @@ export default function CelebracionCocina({
   totalAcciones = 0,
   onReiniciar,
 }) {
+  const { registrarCalificacion } = useResenasRecetas()
   const [calificacion, setCalificacion] = useState(0)
   const [mensajeCompartir, setMensajeCompartir] = useState('')
   const [imagenFallida, setImagenFallida] = useState(false)
+
+  function manejarCalificacion(valor) {
+    setCalificacion(valor)
+    registrarCalificacion(recetaId, valor)
+  }
 
   async function manejarCompartir() {
     const textoCompartir = `¡Acabo de preparar "${titulo}" con el Modo Cocina de Sazón!`
@@ -110,19 +120,22 @@ export default function CelebracionCocina({
                 key={valor}
                 type="button"
                 className={`${styles.estrella} ${activa ? styles.estrellaActiva : ''}`}
-                onClick={() => setCalificacion(valor)}
+                onClick={() => manejarCalificacion(valor)}
                 aria-pressed={calificacion === valor}
                 aria-label={`Calificar con ${valor} ${valor === 1 ? 'estrella' : 'estrellas'}`}
               >
-                {activa ? '★' : '☆'}
+                <IconoEstrella
+                  className={styles.iconoEstrella}
+                  estado={activa ? 'llena' : 'vacia'}
+                />
               </button>
             )
           })}
         </div>
         {calificacion > 0 && (
           <p className={styles.feedback} role="status">
-            ¡Gracias! Calificaste esta receta con {calificacion}{' '}
-            {calificacion === 1 ? 'estrella' : 'estrellas'}.
+            ¡Gracias! Tu calificación de {calificacion}{' '}
+            {calificacion === 1 ? 'estrella' : 'estrellas'} se guardó en reseñas.
           </p>
         )}
       </section>
