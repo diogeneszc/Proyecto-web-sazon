@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '@/core/context/useAuth'
+import BotonFavoritoReceta from '@/features/recetario/components/BotonFavoritoReceta/BotonFavoritoReceta'
 import EtiquetaDificultad from '@/features/recetario/components/EtiquetaDificultad/EtiquetaDificultad'
 import {
   IconoCoccion,
@@ -12,8 +13,9 @@ import {
 } from '@/features/recetario/components/IconosRecetario/IconosRecetario'
 import RecetaIngredientes from '@/features/recetario/components/RecetaIngredientes/RecetaIngredientes'
 import RecetaPasos from '@/features/recetario/components/RecetaPasos/RecetaPasos'
+import useFavoritosRecetas from '@/features/recetario/hooks/useFavoritosRecetas'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
-import { recetas as recetasBase } from '@/features/recetario/services/recetas'
+import { obtenerCategoriaReceta } from '@/features/recetario/utils/obtenerCategoriaReceta'
 import { puedeEditarReceta } from '@/features/recetario/utils/permisosRecetario'
 import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
@@ -66,31 +68,19 @@ function obtenerNumeroPorciones(receta) {
     : null
 }
 
-function obtenerCategoriaReceta(receta) {
-  const directa = obtenerTexto(
-    receta?.clasificacionTematica ??
-      receta?.clasificacion ??
-      receta?.categoria ??
-      receta?.theme,
-    '',
-  )
-  if (directa) return directa
-
-  const recetaSemilla = recetasBase.find(
-    (item) => String(item.id) === String(receta?.id),
-  )
-  return obtenerTexto(recetaSemilla?.categoria, 'Cocina tradicional')
-}
-
 function RecetaDetallePage() {
   const { id } = useParams()
   const { isAuthenticated, user, token } = useAuth()
   const { receta, isLoading, error, empty } = useRecetaDetalle(id)
+  const { esFavorita, estaGuardada, alternarFavorita, alternarGuardada } =
+    useFavoritosRecetas()
   const [imagenFallida, setImagenFallida] = useState('')
   const [ajustePorciones, setAjustePorciones] = useState({ id: null, valor: null })
 
   const puedeEditar = puedeEditarReceta(user, { isAuthenticated, token })
   const recetaDisponible = !isLoading && !error && !empty && Boolean(receta)
+  const favorita = recetaDisponible ? esFavorita(receta.id ?? id) : false
+  const guardada = recetaDisponible ? estaGuardada(receta.id ?? id) : false
 
   const titulo = obtenerTexto(
     receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre ?? receta?.title,
@@ -239,14 +229,34 @@ function RecetaDetallePage() {
           ← Volver al recetario
         </Link>
 
-        {recetaDisponible && puedeEditar && (
-          <Link
-            className={styles.botonEditarSutil}
-            to={`/recetas/${encodeURIComponent(id)}/editar`}
-          >
-            <IconoLapiz className={styles.iconoEditar} />
-            <span>Editar receta</span>
-          </Link>
+        {recetaDisponible && (
+          <div className={styles.barraSuperiorAcciones}>
+            <BotonFavoritoReceta
+              receta={{ ...receta, id: receta.id ?? id }}
+              activo={favorita}
+              tipo="favorito"
+              onAlternar={alternarFavorita}
+              variante="pildora"
+            />
+
+            <BotonFavoritoReceta
+              receta={{ ...receta, id: receta.id ?? id }}
+              activo={guardada}
+              tipo="guardar"
+              onAlternar={alternarGuardada}
+              variante="pildora"
+            />
+
+            {puedeEditar && (
+              <Link
+                className={styles.botonEditarSutil}
+                to={`/recetas/${encodeURIComponent(id)}/editar`}
+              >
+                <IconoLapiz className={styles.iconoEditar} />
+                <span>Editar receta</span>
+              </Link>
+            )}
+          </div>
         )}
       </nav>
 

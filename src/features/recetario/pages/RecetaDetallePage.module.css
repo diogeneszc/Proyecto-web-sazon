@@ -29,6 +29,13 @@
   width: 100%;
 }
 
+.barraSuperiorAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
 .botonVolver {
   min-height: 2.5rem;
   padding: var(--space-xs) var(--space-md);

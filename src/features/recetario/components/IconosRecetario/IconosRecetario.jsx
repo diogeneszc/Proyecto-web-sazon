@@ -68,3 +68,80 @@ export function IconoLapiz({ className = '' }) {
   )
 }
 
+export function IconoCorazon({ className = '', relleno = false }) {
+  return (
+    <svg
+      {...baseProps(className)}
+      fill={relleno ? 'currentColor' : 'none'}
+    >
+      <path d="M12 20.25s-7.25-4.55-9.2-8.75C1.35 8.35 3.1 4.75 6.75 4.75c2.05 0 3.65 1.15 4.55 2.55.32.5 1.08.5 1.4 0 .9-1.4 2.5-2.55 4.55-2.55 3.65 0 5.4 3.6 3.95 6.75-1.95 4.2-9.2 8.75-9.2 8.75Z" />
+    </svg>
+  )
+}
+
+export function IconoMarcador({ className = '', relleno = false }) {
+  return (
+    <svg
+      {...baseProps(className)}
+      fill={relleno ? 'currentColor' : 'none'}
+    >
+      <path d="M6.75 4.75A2.25 2.25 0 0 1 9 2.5h6a2.25 2.25 0 0 1 2.25 2.25v15.4c0 .9-.98 1.44-1.74.96L12 18.85l-3.51 2.26c-.76.48-1.74-.06-1.74-.96V4.75Z" />
+    </svg>
+  )
+}
+
+export function IconoTodos({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <rect x="4" y="4" width="6.5" height="6.5" rx="2" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="2" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="2" />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2" />
+    </svg>
+  )
+}
+
+export function IconoDesayunos({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M4.5 10.5h11a1 1 0 0 1 1 1v2a5.5 5.5 0 0 1-5.5 5.5H10a5.5 5.5 0 0 1-5.5-5.5v-2a1 1 0 0 1 1-1Z" />
+      <path d="M16.5 11.5H18a2.25 2.25 0 0 1 0 4.5h-1.8" />
+      <path d="M8.5 6.5c0-1 .8-1.5.8-2.5" />
+      <path d="M12.5 6.5c0-1 .8-1.5.8-2.5" />
+    </svg>
+  )
+}
+
+export function IconoSopas({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M4 12.5h16a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7Z" />
+      <path d="M8.5 8.5c0-1 .7-1.6.7-2.5" />
+      <path d="M12 8.5c0-1 .7-1.6.7-2.5" />
+      <path d="M15.5 8.5c0-1 .7-1.6.7-2.5" />
+    </svg>
+  )
+}
+
+export function IconoTradicionales({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M5.5 10.5h13v5.5a3.5 3.5 0 0 1-3.5 3.5H9a3.5 3.5 0 0 1-3.5-3.5v-5.5Z" />
+      <path d="M4 10.5h16" />
+      <path d="M9.5 7.5a2.5 2.5 0 0 1 5 0" />
+      <path d="M3.5 12.5h2" />
+      <path d="M18.5 12.5h2" />
+    </svg>
+  )
+}
+
+export function IconoRapidas({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M13 3.5 6.5 13h5l-1 7.5L17.5 11h-5l.5-7.5Z" />
+    </svg>
+  )
+}
+
+
+
