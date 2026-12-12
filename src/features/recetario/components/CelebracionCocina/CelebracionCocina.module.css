@@ -15,10 +15,10 @@
   gap: var(--space-lg);
   width: 100%;
   padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-  border: 2px solid var(--color-accent);
-  box-shadow: var(--shadow-md);
+  border-radius: calc(var(--radius-lg) + var(--space-xs));
+  background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-sidebar-bg) 45%, var(--color-header-border));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-support-cacao) 8%, transparent);
   text-align: center;
   animation: celebracionEntrada 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -32,14 +32,22 @@
 .insignia {
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius-full);
-  background-color: var(--color-bg-main);
-  border: 1px solid var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 12%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-sidebar-bg) 40%, var(--color-header-border));
   color: var(--color-green-night);
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 600;
+}
+
+.iconoInsignia {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-sidebar-bg);
+  flex-shrink: 0;
 }
 
 .subtitulo {

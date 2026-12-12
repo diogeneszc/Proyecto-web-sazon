@@ -27,13 +27,7 @@ const brandLogos = [
 const navItems = [
   { label: 'Mi Perfil', path: '/perfil', private: true, icon: '◉' },
   { label: 'Catálogo Nutresa', path: '/catalogo', private: false, icon: '▣' },
-  {
-    label: 'Recetario y Contenido',
-    path: '/recetario',
-    private: false,
-    icon: '☰',
-    matchPrefixes: ['/recetario', '/recetas'],
-  },
+  { label: 'Recetario y Contenido', path: '/recetario', private: false, icon: '☰' },
   { label: 'Despensa Virtual', path: '/despensa', private: true, icon: '▤' },
   { label: 'Nutrición y Perfiles', path: '/nutricion', private: true, icon: '⚕' },
   { label: 'Planificador y Lista', path: '/planificacion', private: true, icon: '✓' },
@@ -192,37 +186,27 @@ function AuthLayout() {
         <p className={styles.modulesCaption}>MÓDULOS DEL SISTEMA</p>
 
         <nav className={styles.nav}>
-          {navItems.map((item) => {
-            const matchesPrefix = Boolean(
-              item.matchPrefixes?.some(
-                (prefix) =>
-                  location.pathname === prefix ||
-                  location.pathname.startsWith(`${prefix}/`),
-              ),
-            )
-
-            return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                className={({ isActive }) =>
-                  `${styles.navLink} ${isActive || matchesPrefix ? styles.navLinkActive : ''} ${
-                    item.private && !isAuthenticated ? styles.navLinkLocked : ''
-                  }`
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `${styles.navLink} ${isActive ? styles.navLinkActive : ''} ${
+                  item.private && !isAuthenticated ? styles.navLinkLocked : ''
+                }`
+              }
+              onClick={(event) => {
+                if (item.private && !isAuthenticated) {
+                  event.preventDefault()
+                  navigate('/login', { state: { from: item.path } })
                 }
-                onClick={(event) => {
-                  if (item.private && !isAuthenticated) {
-                    event.preventDefault()
-                    navigate('/login', { state: { from: item.path } })
-                  }
-                  if (!isPinned) closeSidebar()
-                }}
-              >
-                <span aria-hidden className={styles.navIcon}>{item.icon}</span>
-                <span className={styles.navLabel}>{item.label}</span>
-              </NavLink>
-            )
-          })}
+                if (!isPinned) closeSidebar()
+              }}
+            >
+              <span aria-hidden className={styles.navIcon}>{item.icon}</span>
+              <span className={styles.navLabel}>{item.label}</span>
+            </NavLink>
+          ))}
         </nav>
 
         <div className={styles.sidebarFooter}>

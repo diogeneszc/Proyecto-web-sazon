@@ -1,58 +1,38 @@
-import { useEffect, useState } from 'react'
+import {
+  IconoCheck,
+  IconoPausa,
+  IconoPlay,
+  IconoReiniciar,
+  IconoTemporizador,
+} from '@/features/recetario/components/IconosRecetario/IconosRecetario'
+import { formatearTiempoCocina } from '@/features/recetario/hooks/useTemporizadoresCocina'
 import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from './TemporizadorCocina.module.css'
 
-function formatearTiempo(segundosTotales) {
-  const minutos = Math.floor(segundosTotales / 60)
-  const segundos = segundosTotales % 60
-  return `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`
-}
-
 /**
- * Temporizador interactivo opcional para pasos que requieren cocción o reposo.
+ * Temporizador interactivo persistente con tipografía amigable tabular-nums.
  *
- * @param {{ segundosIniciales: number }} props
+ * @param {{
+ *   segundosIniciales: number,
+ *   segundosRestantes: number,
+ *   activo: boolean,
+ *   onAlternar: () => void,
+ *   onReiniciar: () => void
+ * }} props
  */
-export default function TemporizadorCocina({ segundosIniciales = 0 }) {
-  const [segundosRestantes, setSegundosRestantes] = useState(segundosIniciales)
-  const [activo, setActivo] = useState(false)
-
-  useEffect(() => {
-    if (!activo || segundosRestantes <= 0) return undefined
-
-    const intervalo = window.setInterval(() => {
-      setSegundosRestantes((actual) => {
-        if (actual <= 1) {
-          setActivo(false)
-          return 0
-        }
-        return actual - 1
-      })
-    }, 1000)
-
-    return () => window.clearInterval(intervalo)
-  }, [activo, segundosRestantes])
-
+export default function TemporizadorCocina({
+  segundosIniciales = 0,
+  segundosRestantes = segundosIniciales,
+  activo = false,
+  onAlternar,
+  onReiniciar,
+}) {
   if (!segundosIniciales || segundosIniciales <= 0) return null
 
   const completado = segundosRestantes === 0
   const progresoPorcentaje = Math.round(
     ((segundosIniciales - segundosRestantes) / segundosIniciales) * 100,
   )
-
-  function alternarTemporizador() {
-    if (completado) {
-      setSegundosRestantes(segundosIniciales)
-      setActivo(true)
-      return
-    }
-    setActivo((estado) => !estado)
-  }
-
-  function reiniciarTemporizador() {
-    setActivo(false)
-    setSegundosRestantes(segundosIniciales)
-  }
 
   return (
     <section
@@ -61,23 +41,32 @@ export default function TemporizadorCocina({ segundosIniciales = 0 }) {
     >
       <div className={styles.cabecera}>
         <div className={styles.info}>
-          <span className={styles.etiqueta}>⏱ Temporizador sugerido</span>
+          <span className={styles.etiqueta}>
+            <span className={styles.etiquetaIcono} aria-hidden="true">
+              {completado ? (
+                <IconoCheck className={styles.iconoSvg} />
+              ) : (
+                <IconoTemporizador className={styles.iconoSvg} />
+              )}
+            </span>
+            <span>Temporizador sugerido</span>
+          </span>
           <p className={styles.estadoTexto} role="status" aria-live="polite">
             {completado
-              ? '¡Tiempo cumplido! Revisa el punto de cocción.'
+              ? '¡Tiempo cumplido! Revisa tu olla.'
               : activo
-                ? 'En marcha...'
+                ? 'En marcha — puedes cambiar de paso y seguirá visible arriba'
                 : 'Listo para iniciar cuando lo necesites'}
           </p>
         </div>
 
         <output className={styles.reloj} aria-label="Tiempo restante">
-          {formatearTiempo(segundosRestantes)}
+          {formatearTiempoCocina(segundosRestantes)}
         </output>
       </div>
 
       <progress
-        className={styles.barra}
+        className={`${styles.barra} ${completado ? styles.barraLista : ''}`}
         value={progresoPorcentaje}
         max={100}
         aria-label={`Progreso del temporizador: ${progresoPorcentaje}%`}
@@ -86,19 +75,27 @@ export default function TemporizadorCocina({ segundosIniciales = 0 }) {
       <div className={styles.controles}>
         <button
           type="button"
-          className={`${botonesStyles.boton} ${botonesStyles.botonPrimario}`}
-          onClick={alternarTemporizador}
+          className={`${botonesStyles.boton} ${botonesStyles.botonPrimario} ${styles.botonControl}`}
+          onClick={onAlternar}
         >
-          {completado ? 'Repetir tiempo' : activo ? 'Pausar' : 'Iniciar'}
+          {activo ? (
+            <IconoPausa className={styles.iconoBoton} />
+          ) : (
+            <IconoPlay className={styles.iconoBoton} />
+          )}
+          <span>
+            {completado ? 'Repetir tiempo' : activo ? 'Pausar' : 'Iniciar'}
+          </span>
         </button>
 
         <button
           type="button"
-          className={`${botonesStyles.boton} ${botonesStyles.botonSecundario}`}
-          onClick={reiniciarTemporizador}
+          className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonControl}`}
+          onClick={onReiniciar}
           disabled={!activo && segundosRestantes === segundosIniciales}
         >
-          Reiniciar
+          <IconoReiniciar className={styles.iconoBoton} />
+          <span>Reiniciar</span>
         </button>
       </div>
     </section>

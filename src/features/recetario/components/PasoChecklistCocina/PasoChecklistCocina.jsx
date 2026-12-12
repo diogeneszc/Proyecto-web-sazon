@@ -1,7 +1,9 @@
+import { IconoCheck } from '@/features/recetario/components/IconosRecetario/IconosRecetario'
+import { resaltarTextoCocina } from '@/features/recetario/utils/resaltarInstruccion'
 import styles from './PasoChecklistCocina.module.css'
 
 /**
- * Checklist interactivo de sub-acciones con barra de progreso interno del paso.
+ * Checklist voluntario de sub-acciones con refuerzo visual suave en verde menta.
  *
  * @param {{
  *   numeroPaso: number,
@@ -26,7 +28,9 @@ export default function PasoChecklistCocina({
       className={styles.checklistSeccion}
       aria-labelledby={`checklist-paso-${numeroPaso}`}
     >
-      <div className={styles.progresoInterno}>
+      <div
+        className={`${styles.progresoInterno} ${pasoListo ? styles.progresoInternoListo : ''}`}
+      >
         <div className={styles.progresoEncabezado}>
           <h3 id={`checklist-paso-${numeroPaso}`} className={styles.subtitulo}>
             Acciones de este paso
@@ -35,21 +39,32 @@ export default function PasoChecklistCocina({
             className={`${styles.porcentajePill} ${pasoListo ? styles.porcentajeCompleto : ''}`}
             aria-live="polite"
           >
-            {porcentaje}%
+            {realizados}/{total}
           </span>
         </div>
 
-        <p className={styles.resumenProgreso} role="status" aria-live="polite">
-          {pasoListo
-            ? `¡Excelente! Completaste las ${total} acciones de este paso.`
-            : `Avance de este paso: ${realizados} de ${total} acciones completadas`}
+        <p
+          className={`${styles.resumenProgreso} ${pasoListo ? styles.resumenListo : ''}`}
+          role="status"
+          aria-live="polite"
+        >
+          {pasoListo && (
+            <span className={styles.checkBannerIcono} aria-hidden="true">
+              <IconoCheck className={styles.iconoCheckPequeno} />
+            </span>
+          )}
+          <span>
+            {pasoListo
+              ? '¡Listo! Ya completaste las acciones de este paso'
+              : `Ayuda visual opcional: ${realizados} de ${total} acciones marcadas`}
+          </span>
         </p>
 
         <progress
           className={`${styles.barraProgreso} ${pasoListo ? styles.barraCompleta : ''}`}
           value={porcentaje}
           max={100}
-          aria-label={`Avance de este paso: ${realizados} de ${total} acciones completadas (${porcentaje}%)`}
+          aria-label={`Avance de este paso: ${realizados} de ${total} acciones marcadas (${porcentaje}%)`}
         />
       </div>
 
@@ -72,9 +87,14 @@ export default function PasoChecklistCocina({
                   onChange={() => onAlternar(indice)}
                 />
                 <span className={styles.casillaVisual} aria-hidden="true">
-                  {marcada ? '✓' : ''}
+                  {marcada && <IconoCheck className={styles.iconoCheck} />}
                 </span>
-                <span className={styles.textoTarea}>{accion}</span>
+                <span className={styles.textoTarea}>
+                  {resaltarTextoCocina(accion, {
+                    claseTiempo: styles.resaltadoTiempo,
+                    claseCantidad: styles.resaltadoCantidad,
+                  })}
+                </span>
               </label>
             </li>
           )

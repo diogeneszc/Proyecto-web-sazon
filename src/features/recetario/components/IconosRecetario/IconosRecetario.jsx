@@ -143,5 +143,109 @@ export function IconoRapidas({ className = '' }) {
   )
 }
 
+export function IconoCheck({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M5.5 12.5 10 17l8.5-9.5" />
+    </svg>
+  )
+}
+
+export function IconoCocinaGuiada({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M6.5 14.5h11v3a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-3Z" />
+      <path d="M6.5 14.5a3.5 3.5 0 0 1-.8-6.9 4.5 4.5 0 0 1 8.6-1.1 3.75 3.75 0 0 1 3.2 8" />
+    </svg>
+  )
+}
+
+export function IconoIngredientes({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M4.5 11.5h15a6.5 6.5 0 0 1-6.5 6.5h-2a6.5 6.5 0 0 1-6.5-6.5Z" />
+      <path d="M9 18v2h6v-2" />
+      <path d="M14.5 5.5 18 9" />
+      <path d="M13 11.5 16.5 8" />
+    </svg>
+  )
+}
+
+export function IconoConsejo({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M9.5 17.5h5" />
+      <path d="M10.25 20.5h3.5" />
+      <path d="M12 3.5a6 6 0 0 0-3.7 10.7c.7.6 1.2 1.4 1.2 2.3v.5h5v-.5c0-.9.5-1.7 1.2-2.3A6 6 0 0 0 12 3.5Z" />
+    </svg>
+  )
+}
+
+export function IconoTemporizador({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M9.5 3.5h5" />
+      <path d="M12 3.5v2.5" />
+      <circle cx="12" cy="13.5" r="7" />
+      <path d="M12 13.5 15.2 10.3" />
+    </svg>
+  )
+}
+
+export function IconoPlay({ className = '' }) {
+  return (
+    <svg {...baseProps(className)} fill="currentColor">
+      <path d="M8 6.5v11l9-5.5-9-5.5Z" />
+    </svg>
+  )
+}
+
+export function IconoPausa({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <rect x="6.5" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" />
+      <rect x="14" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" />
+    </svg>
+  )
+}
+
+export function IconoReiniciar({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M5 12a7 7 0 1 0 2-4.9L4.5 9.5" />
+      <path d="M4.5 5v4.5H9" />
+    </svg>
+  )
+}
+
+export function IconoTexto({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M4.5 17.5 8.5 7.5l4 10" />
+      <path d="M5.8 14.5h5.4" />
+      <path d="M15.5 10.5h4" />
+      <path d="M17.5 8.5v4" />
+    </svg>
+  )
+}
+
+export function IconoAlternativa({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M7 8.5h10l-2.5-2.5" />
+      <path d="M17 15.5H7l2.5 2.5" />
+    </svg>
+  )
+}
+
+export function IconoCelebracion({ className = '' }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M12 3.5 14.2 8.2l5.1.7-3.7 3.6.9 5.1-4.5-2.4-4.5 2.4.9-5.1-3.7-3.6 5.1-.7L12 3.5Z" />
+    </svg>
+  )
+}
+
+
 
 

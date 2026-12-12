@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { IconoCelebracion } from '@/features/recetario/components/IconosRecetario/IconosRecetario'
 import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from './CelebracionCocina.module.css'
 
@@ -63,11 +64,13 @@ export default function CelebracionCocina({
   return (
     <article className={styles.celebracion} role="status" aria-live="polite">
       <div className={styles.encabezado}>
-        <span className={styles.insignia}>🎉 ¡Misión culinaria cumplida!</span>
+        <span className={styles.insignia}>
+          <IconoCelebracion className={styles.iconoInsignia} />
+          <span>¡Misión culinaria cumplida!</span>
+        </span>
         <h2>¡Tu plato "{titulo}" está listo!</h2>
         <p className={styles.subtitulo}>
-          Completaste con éxito los {totalPasos} pasos y las {totalAcciones}{' '}
-          acciones guiadas. ¡Es momento de servir y disfrutar!
+          Terminaste los {totalPasos} pasos guiados. ¡Es momento de servir y disfrutar!
         </p>
       </div>
 

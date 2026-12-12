@@ -2,27 +2,70 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import CelebracionCocina from '@/features/recetario/components/CelebracionCocina/CelebracionCocina'
 import EtiquetaDificultad from '@/features/recetario/components/EtiquetaDificultad/EtiquetaDificultad'
+import {
+  IconoAlternativa,
+  IconoCheck,
+  IconoCocinaGuiada,
+  IconoConsejo,
+  IconoIngredientes,
+  IconoPausa,
+  IconoPlay,
+  IconoReiniciar,
+  IconoTemporizador,
+  IconoTexto,
+} from '@/features/recetario/components/IconosRecetario/IconosRecetario'
 import PasoChecklistCocina from '@/features/recetario/components/PasoChecklistCocina/PasoChecklistCocina'
 import TemporizadorCocina from '@/features/recetario/components/TemporizadorCocina/TemporizadorCocina'
 import useModoCocina from '@/features/recetario/hooks/useModoCocina'
+import useTemporizadoresCocina, {
+  formatearTiempoCocina,
+} from '@/features/recetario/hooks/useTemporizadoresCocina'
+import { resaltarTextoCocina } from '@/features/recetario/utils/resaltarInstruccion'
+import { obtenerSustitutoIngrediente } from '@/features/recetario/utils/sustitutosIngredientes'
 import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from './ModoCocinaPage.module.css'
+
+const OPCIONES_ESCALA_TEXTO = [
+  { id: 'normal', etiqueta: 'A-', descripcion: 'Texto estándar' },
+  { id: 'grande', etiqueta: 'A', descripcion: 'Texto grande para leer de lejos' },
+  { id: 'extra', etiqueta: 'A+', descripcion: 'Texto extra grande para leer desde la estufa' },
+]
 
 function ModoCocinaPage() {
   const { id } = useParams()
   const { receta, pasos, isLoading, error, empty } = useModoCocina(id)
-  const [sesion, setSesion] = useState({ id, paso: 0, checksPorPaso: {} })
+  const [sesion, setSesion] = useState({
+    id,
+    paso: 0,
+    checksPorPaso: {},
+    ingredientesPorPaso: {},
+  })
+  const [escalaTexto, setEscalaTexto] = useState('normal')
+  const [sustitutoAbierto, setSustitutoAbierto] = useState(null)
+  const [miniaturaFallida, setMiniaturaFallida] = useState('')
+
+  const {
+    obtenerEstadoPaso,
+    alternarPaso,
+    reiniciarPaso,
+    reiniciarTodos,
+    obtenerFlotantes,
+  } = useTemporizadoresCocina(id)
 
   const sesionActiva =
-    sesion.id === id ? sesion : { id, paso: 0, checksPorPaso: {} }
+    sesion.id === id
+      ? sesion
+      : { id, paso: 0, checksPorPaso: {}, ingredientesPorPaso: {} }
   const pasoActual = sesionActiva.paso
   const checksPorPaso = sesionActiva.checksPorPaso
+  const ingredientesPorPaso = sesionActiva.ingredientesPorPaso
 
   const estaFinalizado = pasos.length > 0 && pasoActual >= pasos.length
   const titulo =
     receta?.nombreReceta || receta?.nombre || receta?.titulo || 'Modo cocina'
   const imagenReceta =
     receta?.imagenUrl ?? receta?.imagenPrincipal ?? receta?.imagen ?? receta?.urlImagen ?? ''
+  const mostrarMiniatura = Boolean(imagenReceta) && miniaturaFallida !== imagenReceta
 
   function obtenerChecksDePaso(indicePaso) {
     const paso = pasos[indicePaso]
@@ -53,23 +96,39 @@ function ModoCocinaPage() {
     ? 100
     : totalAccionesReceta > 0
       ? Math.round((accionesCompletadasReceta / totalAccionesReceta) * 100)
-      : 0
+      : pasos.length > 0
+        ? Math.round(((pasoActual + 1) / pasos.length) * 100)
+        : 0
 
   const pasoEnCurso = !estaFinalizado ? pasos[pasoActual] : null
   const checksPasoActual = !estaFinalizado ? obtenerChecksDePaso(pasoActual) : []
+  const ingredientesPasoChecks = !estaFinalizado
+    ? ingredientesPorPaso[pasoActual] ?? {}
+    : {}
   const pasoActualCompleto = !estaFinalizado && esPasoCompleto(pasoActual)
-  const accionesRestantes = Math.max(
-    0,
-    checksPasoActual.length - checksPasoActual.filter(Boolean).length,
-  )
   const esUltimoPaso = pasoActual === pasos.length - 1
+
+  const estadoTemporizadorActual = pasoEnCurso
+    ? obtenerEstadoPaso(pasoActual, pasoEnCurso.temporizadorSegundos)
+    : null
+  const temporizadoresFlotantes = obtenerFlotantes(
+    estaFinalizado ? -1 : pasoActual,
+  )
+
+  const claseEscala =
+    escalaTexto === 'extra'
+      ? styles.escalaExtra
+      : escalaTexto === 'grande'
+        ? styles.escalaGrande
+        : styles.escalaNormal
 
   function alternarSubpaso(indiceSubpaso) {
     setSesion((actual) => {
       const base =
-        actual.id === id ? actual : { id, paso: 0, checksPorPaso: {} }
+        actual.id === id
+          ? actual
+          : { id, paso: 0, checksPorPaso: {}, ingredientesPorPaso: {} }
       const mapaActual = base.checksPorPaso[pasoActual] ?? {}
-      const siguienteValor = !mapaActual[indiceSubpaso]
 
       return {
         ...base,
@@ -77,56 +136,61 @@ function ModoCocinaPage() {
           ...base.checksPorPaso,
           [pasoActual]: {
             ...mapaActual,
-            [indiceSubpaso]: siguienteValor,
+            [indiceSubpaso]: !mapaActual[indiceSubpaso],
           },
         },
       }
     })
   }
 
-  function irAlPasoAnterior() {
+  function alternarIngredientePaso(indiceIngrediente) {
     setSesion((actual) => {
       const base =
-        actual.id === id ? actual : { id, paso: 0, checksPorPaso: {} }
+        actual.id === id
+          ? actual
+          : { id, paso: 0, checksPorPaso: {}, ingredientesPorPaso: {} }
+      const mapaActual = base.ingredientesPorPaso[pasoActual] ?? {}
+
       return {
         ...base,
-        paso: Math.max(0, base.paso - 1),
+        ingredientesPorPaso: {
+          ...base.ingredientesPorPaso,
+          [pasoActual]: {
+            ...mapaActual,
+            [indiceIngrediente]: !mapaActual[indiceIngrediente],
+          },
+        },
       }
     })
+  }
+
+  function irAPaso(indiceDestino) {
+    const seguro = Math.max(0, Math.min(pasos.length, indiceDestino))
+    setSustitutoAbierto(null)
+    setSesion((actual) => {
+      const base =
+        actual.id === id
+          ? actual
+          : { id, paso: 0, checksPorPaso: {}, ingredientesPorPaso: {} }
+      return {
+        ...base,
+        paso: seguro,
+      }
+    })
+  }
+
+  function irAlPasoAnterior() {
+    irAPaso(pasoActual - 1)
   }
 
   function irAlSiguientePaso() {
-    if (!pasoActualCompleto) return
-    setSesion((actual) => {
-      const base =
-        actual.id === id ? actual : { id, paso: 0, checksPorPaso: {} }
-      return {
-        ...base,
-        paso: Math.min(pasos.length, base.paso + 1),
-      }
-    })
-  }
-
-  function irAPasoPermitido(indiceDestino) {
-    if (indiceDestino === pasoActual) return
-    if (indiceDestino > pasoActual) {
-      // No se permite saltar pasos sin completar todos los anteriores.
-      for (let i = 0; i < indiceDestino; i += 1) {
-        if (!esPasoCompleto(i)) return
-      }
-    }
-    setSesion((actual) => {
-      const base =
-        actual.id === id ? actual : { id, paso: 0, checksPorPaso: {} }
-      return {
-        ...base,
-        paso: indiceDestino,
-      }
-    })
+    irAPaso(pasoActual + 1)
   }
 
   function reiniciarReceta() {
-    setSesion({ id, paso: 0, checksPorPaso: {} })
+    setSustitutoAbierto(null)
+    reiniciarTodos()
+    setSesion({ id, paso: 0, checksPorPaso: {}, ingredientesPorPaso: {} })
   }
 
   if (isLoading) {
@@ -146,18 +210,20 @@ function ModoCocinaPage() {
           No se pudo cargar la receta: {error}
         </p>
         <nav className={styles.barraSuperior} aria-label="Navegación de retorno">
-          <Link
-            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
-            to="/recetario"
-          >
-            ← Volver al recetario
-          </Link>
-          <Link
-            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
-            to={`/recetas/${encodeURIComponent(id)}`}
-          >
-            Ver detalle
-          </Link>
+          <div className={styles.enlacesRetorno}>
+            <Link
+              className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+              to="/recetario"
+            >
+              ← Volver al recetario
+            </Link>
+            <Link
+              className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+              to={`/recetas/${encodeURIComponent(id)}`}
+            >
+              Ver detalle
+            </Link>
+          </div>
         </nav>
       </section>
     )
@@ -171,119 +237,253 @@ function ModoCocinaPage() {
           Esta receta aún no tiene pasos de preparación.
         </p>
         <nav className={styles.barraSuperior} aria-label="Navegación de retorno">
-          <Link
-            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
-            to="/recetario"
-          >
-            ← Volver al recetario
-          </Link>
-          <Link
-            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
-            to={`/recetas/${encodeURIComponent(id)}`}
-          >
-            Ver detalle
-          </Link>
+          <div className={styles.enlacesRetorno}>
+            <Link
+              className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+              to="/recetario"
+            >
+              ← Volver al recetario
+            </Link>
+            <Link
+              className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+              to={`/recetas/${encodeURIComponent(id)}`}
+            >
+              Ver detalle
+            </Link>
+          </div>
         </nav>
       </section>
     )
   }
 
   return (
-    <section className={styles.pagina} aria-label={`Modo cocina: ${titulo}`}>
+    <section
+      className={`${styles.pagina} ${claseEscala}`}
+      aria-label={`Modo cocina: ${titulo}`}
+    >
       <header className={styles.cabecera}>
-        <nav className={styles.barraSuperior} aria-label="Navegación de retorno">
-          <Link
-            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
-            to="/recetario"
+        <nav className={styles.barraSuperior} aria-label="Navegación y lectura">
+          <div className={styles.enlacesRetorno}>
+            <Link
+              className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+              to="/recetario"
+            >
+              ← Volver al recetario
+            </Link>
+            <Link
+              className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
+              to={`/recetas/${encodeURIComponent(id)}`}
+            >
+              Ver detalle
+            </Link>
+          </div>
+
+          <div
+            className={styles.selectorTexto}
+            role="group"
+            aria-label="Tamaño de letra de las instrucciones"
           >
-            ← Volver al recetario
-          </Link>
-          <Link
-            className={`${botonesStyles.boton} ${botonesStyles.botonSecundario} ${styles.botonVolver}`}
-            to={`/recetas/${encodeURIComponent(id)}`}
-          >
-            Ver detalle
-          </Link>
+            <span className={styles.selectorTextoEtiqueta} aria-hidden="true">
+              <IconoTexto className={styles.iconoSelectorTexto} />
+              <span className={styles.selectorTextoNombre}>Lectura</span>
+            </span>
+            <div className={styles.selectorTextoOpciones}>
+              {OPCIONES_ESCALA_TEXTO.map(({ id: escalaId, etiqueta, descripcion }) => {
+                const activa = escalaTexto === escalaId
+                return (
+                  <button
+                    key={escalaId}
+                    type="button"
+                    className={`${styles.botonEscala} ${activa ? styles.botonEscalaActiva : ''}`}
+                    onClick={() => setEscalaTexto(escalaId)}
+                    aria-pressed={activa}
+                    aria-label={descripcion}
+                    title={descripcion}
+                  >
+                    {etiqueta}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </nav>
 
-        <div className={styles.titular}>
-          <div className={styles.etiquetasCabecera}>
-            <span className={styles.etiquetaModo}>🍳 Modo cocina guiado</span>
-            <EtiquetaDificultad
-              dificultad={receta?.dificultad ?? receta?.difficulty}
-              tamano="sm"
-            />
-          </div>
-          <h1>{titulo}</h1>
-        </div>
-
         <section
-          className={styles.progresoGeneral}
-          aria-label="Progreso general de la receta"
+          className={styles.cabeceraCompacta}
+          aria-label="Resumen de la receta y navegación de pasos"
         >
-          <div className={styles.progresoGeneralFila}>
-            <span className={styles.progresoGeneralTexto}>
-              Progreso general: {pasosCompletados} de {pasos.length}{' '}
-              {pasos.length === 1 ? 'paso' : 'pasos'} completados
-            </span>
-            <strong className={styles.progresoGeneralPorcentaje}>
-              {porcentajeGeneral}%
-            </strong>
+          <div className={styles.identidadReceta}>
+            {mostrarMiniatura && (
+              <div className={styles.miniaturaMarco}>
+                <img
+                  src={imagenReceta}
+                  alt={`Miniatura de ${titulo}`}
+                  className={styles.miniaturaImagen}
+                  onError={() => setMiniaturaFallida(imagenReceta)}
+                />
+              </div>
+            )}
+
+            <div className={styles.titular}>
+              <div className={styles.etiquetasCabecera}>
+                <span className={styles.etiquetaModo}>
+                  <IconoCocinaGuiada className={styles.iconoModo} />
+                  <span>Modo cocina</span>
+                </span>
+                <EtiquetaDificultad
+                  dificultad={receta?.dificultad ?? receta?.difficulty}
+                  tamano="sm"
+                />
+              </div>
+              <h1 className={styles.tituloReceta}>{titulo}</h1>
+            </div>
           </div>
 
-          <progress
-            className={styles.barraGeneral}
-            value={porcentajeGeneral}
-            max={100}
-            aria-label={`Progreso general de la receta: ${porcentajeGeneral}%`}
-          />
+          <div className={styles.progresoCompacto}>
+            <div className={styles.progresoFila}>
+              <span className={styles.progresoTexto}>
+                {pasosCompletados} de {pasos.length}{' '}
+                {pasos.length === 1 ? 'paso' : 'pasos'} marcados
+              </span>
+              <strong className={styles.progresoPorcentaje}>
+                {porcentajeGeneral}%
+              </strong>
+            </div>
 
-          <ol className={styles.stepper} aria-label="Pasos de la receta">
-            {pasos.map((paso, indice) => {
-              const completado = esPasoCompleto(indice)
-              const activo = !estaFinalizado && indice === pasoActual
-              let desbloqueado = indice <= pasoActual
-              if (!desbloqueado) {
-                desbloqueado = true
-                for (let i = 0; i < indice; i += 1) {
-                  if (!esPasoCompleto(i)) {
-                    desbloqueado = false
-                    break
-                  }
-                }
-              }
+            <progress
+              className={styles.barraGeneral}
+              value={porcentajeGeneral}
+              max={100}
+              aria-label={`Progreso general: ${porcentajeGeneral}%`}
+            />
 
-              const clasePaso = completado
-                ? styles.stepCompletado
-                : activo
+            <ol className={styles.stepper} aria-label="Pasos de la receta">
+              {pasos.map((paso, indice) => {
+                const completado = esPasoCompleto(indice)
+                const activo = !estaFinalizado && indice === pasoActual
+                const clasePaso = activo
                   ? styles.stepActivo
-                  : styles.stepBloqueado
+                  : completado
+                    ? styles.stepCompletado
+                    : styles.stepDisponible
 
-              return (
-                <li key={paso.numeroPaso} className={styles.stepItem}>
-                  <button
-                    type="button"
-                    className={`${styles.stepBoton} ${clasePaso}`}
-                    onClick={() => irAPasoPermitido(indice)}
-                    disabled={!desbloqueado}
-                    aria-current={activo ? 'step' : undefined}
-                    title={
-                      desbloqueado
-                        ? `Ir al paso ${indice + 1}: ${paso.titulo}`
-                        : 'Completa el paso actual para desbloquear este paso'
-                    }
-                  >
-                    <span className={styles.stepNumero} aria-hidden="true">
-                      {completado ? '✓' : desbloqueado ? indice + 1 : '🔒'}
-                    </span>
-                    <span className={styles.stepNombre}>Paso {indice + 1}</span>
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
+                return (
+                  <li key={paso.numeroPaso} className={styles.stepItem}>
+                    <button
+                      type="button"
+                      className={`${styles.stepBoton} ${clasePaso}`}
+                      onClick={() => irAPaso(indice)}
+                      aria-current={activo ? 'step' : undefined}
+                      title={`Ir al paso ${indice + 1}: ${paso.titulo}`}
+                    >
+                      <span className={styles.stepNumero} aria-hidden="true">
+                        {completado ? (
+                          <IconoCheck className={styles.iconoStepCheck} />
+                        ) : (
+                          indice + 1
+                        )}
+                      </span>
+                      <span className={styles.stepNombre}>Paso {indice + 1}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
         </section>
       </header>
+
+      {temporizadoresFlotantes.length > 0 && (
+        <aside
+          className={styles.barraTemporizadoresFlotantes}
+          aria-label="Temporizadores activos en otros pasos"
+        >
+          {temporizadoresFlotantes.map((timer) => {
+            const pasoRef = pasos[timer.indicePaso]
+            const numeroPaso = timer.indicePaso + 1
+            return (
+              <div
+                key={`flotante-paso-${timer.indicePaso}`}
+                className={`${styles.pildoraTemporizador} ${timer.completado ? styles.pildoraTemporizadorLista : ''}`}
+                role="status"
+                aria-live="polite"
+              >
+                <span className={styles.pildoraTimerIcono} aria-hidden="true">
+                  {timer.completado ? (
+                    <IconoCheck className={styles.iconoTimerFlotante} />
+                  ) : (
+                    <IconoTemporizador className={styles.iconoTimerFlotante} />
+                  )}
+                </span>
+
+                <div className={styles.pildoraTimerTexto}>
+                  <strong className={styles.pildoraTimerPaso}>
+                    Paso {numeroPaso}
+                    {pasoRef?.titulo ? ` · ${pasoRef.titulo}` : ''}
+                  </strong>
+                  <span className={styles.pildoraTimerEstado}>
+                    {timer.completado
+                      ? '¡Tiempo cumplido! Revisa tu olla'
+                      : timer.activo
+                        ? 'Corriendo en segundo plano'
+                        : 'En pausa'}
+                  </span>
+                </div>
+
+                <output className={styles.pildoraTimerReloj}>
+                  {formatearTiempoCocina(timer.segundosRestantes)}
+                </output>
+
+                <div className={styles.pildoraTimerAcciones}>
+                  <button
+                    type="button"
+                    className={styles.botonTimerMini}
+                    onClick={() =>
+                      alternarPaso(
+                        timer.indicePaso,
+                        timer.segundosIniciales,
+                        pasoRef?.titulo ?? '',
+                      )
+                    }
+                    aria-label={
+                      timer.activo
+                        ? `Pausar temporizador del paso ${numeroPaso}`
+                        : `Reanudar temporizador del paso ${numeroPaso}`
+                    }
+                    title={timer.activo ? 'Pausar' : 'Reanudar'}
+                  >
+                    {timer.activo ? (
+                      <IconoPausa className={styles.iconoMini} />
+                    ) : (
+                      <IconoPlay className={styles.iconoMini} />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    className={styles.botonTimerIr}
+                    onClick={() => irAPaso(timer.indicePaso)}
+                  >
+                    Ver paso {numeroPaso}
+                  </button>
+
+                  <button
+                    type="button"
+                    className={styles.botonTimerMini}
+                    onClick={() =>
+                      reiniciarPaso(timer.indicePaso, timer.segundosIniciales)
+                    }
+                    aria-label={`Reiniciar y cerrar temporizador del paso ${numeroPaso}`}
+                    title="Reiniciar"
+                  >
+                    <IconoReiniciar className={styles.iconoMini} />
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+        </aside>
+      )}
 
       {estaFinalizado ? (
         <CelebracionCocina
@@ -308,7 +508,10 @@ function ModoCocinaPage() {
                 </span>
                 <h2 className={styles.tituloPaso}>{pasoEnCurso.titulo}</h2>
                 <p className={styles.explicacionPaso}>
-                  {pasoEnCurso.descripcion}
+                  {resaltarTextoCocina(pasoEnCurso.descripcion, {
+                    claseTiempo: styles.resaltadoTiempo,
+                    claseCantidad: styles.resaltadoCantidad,
+                  })}
                 </p>
               </div>
 
@@ -331,21 +534,87 @@ function ModoCocinaPage() {
                       className={styles.cajaIngredientes}
                       aria-labelledby="ingredientes-paso-titulo"
                     >
-                      <h3
-                        id="ingredientes-paso-titulo"
-                        className={styles.tituloApoyo}
-                      >
-                        🥣 Ingredientes para este paso
-                      </h3>
+                      <div className={styles.encabezadoApoyo}>
+                        <span className={styles.iconoApoyoBadge} aria-hidden="true">
+                          <IconoIngredientes className={styles.iconoApoyoSvg} />
+                        </span>
+                        <h3
+                          id="ingredientes-paso-titulo"
+                          className={styles.tituloApoyo}
+                        >
+                          Ingredientes para este paso
+                        </h3>
+                      </div>
+
                       <ul className={styles.listaIngredientes}>
-                        {pasoEnCurso.ingredientesPaso.map((ingrediente, idx) => (
-                          <li
-                            key={`${pasoEnCurso.numeroPaso}-ing-${idx}`}
-                            className={styles.itemIngrediente}
-                          >
-                            {ingrediente}
-                          </li>
-                        ))}
+                        {pasoEnCurso.ingredientesPaso.map((ingrediente, idx) => {
+                          const marcado = Boolean(ingredientesPasoChecks[idx])
+                          const claveIngrediente = `${pasoEnCurso.numeroPaso}-ing-${idx}`
+                          const sustituto = obtenerSustitutoIngrediente(ingrediente)
+                          const mostrandoSustituto =
+                            sustitutoAbierto === claveIngrediente
+
+                          return (
+                            <li
+                              key={claveIngrediente}
+                              className={`${styles.itemIngrediente} ${marcado ? styles.itemIngredienteListo : ''}`}
+                            >
+                              <div className={styles.filaIngrediente}>
+                                <label
+                                  htmlFor={claveIngrediente}
+                                  className={styles.etiquetaIngrediente}
+                                >
+                                  <input
+                                    id={claveIngrediente}
+                                    type="checkbox"
+                                    className={styles.checkboxIngrediente}
+                                    checked={marcado}
+                                    onChange={() => alternarIngredientePaso(idx)}
+                                  />
+                                  <span
+                                    className={styles.casillaIngrediente}
+                                    aria-hidden="true"
+                                  >
+                                    {marcado && (
+                                      <IconoCheck className={styles.iconoCheckIng} />
+                                    )}
+                                  </span>
+                                  <span className={styles.textoIngrediente}>
+                                    {resaltarTextoCocina(ingrediente, {
+                                      claseTiempo: styles.resaltadoTiempo,
+                                      claseCantidad: styles.resaltadoCantidad,
+                                    })}
+                                  </span>
+                                </label>
+
+                                {sustituto && (
+                                  <button
+                                    type="button"
+                                    className={styles.enlaceSustituto}
+                                    aria-expanded={mostrandoSustituto}
+                                    onClick={() =>
+                                      setSustitutoAbierto((actual) =>
+                                        actual === claveIngrediente
+                                          ? null
+                                          : claveIngrediente,
+                                      )
+                                    }
+                                  >
+                                    <IconoAlternativa className={styles.iconoSustituto} />
+                                    <span>¿No tienes {sustituto.etiqueta}?</span>
+                                  </button>
+                                )}
+                              </div>
+
+                              {sustituto && mostrandoSustituto && (
+                                <p className={styles.notaSustituto} role="note">
+                                  <strong>Alternativa casera:</strong>{' '}
+                                  {sustituto.alternativa}
+                                </p>
+                              )}
+                            </li>
+                          )
+                        })}
                       </ul>
                     </section>
                   )}
@@ -355,36 +624,65 @@ function ModoCocinaPage() {
                       className={styles.tipChef}
                       aria-labelledby="tip-chef-titulo"
                     >
-                      <h3 id="tip-chef-titulo" className={styles.tipTitulo}>
-                        👨‍🍳 Tip del Chef
-                      </h3>
-                      <p className={styles.tipTexto}>{pasoEnCurso.tipChef}</p>
+                      <div className={styles.encabezadoConsejo}>
+                        <span className={styles.iconoConsejoBadge} aria-hidden="true">
+                          <IconoConsejo className={styles.iconoApoyoSvg} />
+                        </span>
+                        <h3 id="tip-chef-titulo" className={styles.tipTitulo}>
+                          Consejo de cocina
+                        </h3>
+                      </div>
+                      <p className={styles.tipTexto}>
+                        {resaltarTextoCocina(pasoEnCurso.tipChef, {
+                          claseTiempo: styles.resaltadoTiempo,
+                          claseCantidad: styles.resaltadoCantidad,
+                        })}
+                      </p>
                     </section>
                   )}
 
-                  {pasoEnCurso.temporizadorSegundos > 0 && (
-                    <TemporizadorCocina
-                      key={`${id}-paso-${pasoActual}-${pasoEnCurso.temporizadorSegundos}`}
-                      segundosIniciales={pasoEnCurso.temporizadorSegundos}
-                    />
-                  )}
+                  {pasoEnCurso.temporizadorSegundos > 0 &&
+                    estadoTemporizadorActual && (
+                      <TemporizadorCocina
+                        segundosIniciales={pasoEnCurso.temporizadorSegundos}
+                        segundosRestantes={estadoTemporizadorActual.segundosRestantes}
+                        activo={estadoTemporizadorActual.activo}
+                        onAlternar={() =>
+                          alternarPaso(
+                            pasoActual,
+                            pasoEnCurso.temporizadorSegundos,
+                            pasoEnCurso.titulo,
+                          )
+                        }
+                        onReiniciar={() =>
+                          reiniciarPaso(
+                            pasoActual,
+                            pasoEnCurso.temporizadorSegundos,
+                          )
+                        }
+                      />
+                    )}
                 </aside>
               </div>
             </article>
 
             <footer className={styles.pieNavegacion}>
-              <p
-                id="estado-avance-paso"
-                className={`${styles.avisoAvance} ${pasoActualCompleto ? styles.avisoListo : styles.avisoBloqueado}`}
-                role="status"
-                aria-live="polite"
-              >
-                {pasoActualCompleto
-                  ? esUltimoPaso
-                    ? '✓ ¡Paso completado al 100%! Ya puedes finalizar tu receta.'
-                    : '✓ ¡Paso completado al 100%! Ya puedes avanzar al siguiente paso.'
-                  : `🔒 Paso bloqueado: marca ${accionesRestantes} ${accionesRestantes === 1 ? 'acción pendiente' : 'acciones pendientes'} del checklist para habilitar "${esUltimoPaso ? 'Finalizar receta' : 'Siguiente paso'}".`}
-              </p>
+              {pasoActualCompleto && (
+                <p
+                  className={styles.avisoListo}
+                  role="status"
+                  aria-live="polite"
+                >
+                  <span className={styles.avisoIcono} aria-hidden="true">
+                    <IconoCheck className={styles.iconoCheckIng} />
+                  </span>
+                  <span>
+                    {esUltimoPaso
+                      ? '¡Listo! Ya completaste las acciones de este último paso.'
+                      : '¡Listo! Ya completaste las acciones de este paso.'}
+                  </span>
+                </p>
+              )}
 
               <nav
                 className={styles.controles}
@@ -400,19 +698,10 @@ function ModoCocinaPage() {
                 </button>
 
                 <button
-                  className={`${botonesStyles.boton} ${botonesStyles.botonTactil} ${
-                    pasoActualCompleto
-                      ? botonesStyles.botonPrimario
-                      : botonesStyles.botonBloqueado
-                  }`}
+                  className={`${botonesStyles.boton} ${botonesStyles.botonTactil} ${botonesStyles.botonPrimario}`}
                   type="button"
                   onClick={irAlSiguientePaso}
-                  disabled={!pasoActualCompleto}
-                  aria-describedby="estado-avance-paso"
                 >
-                  {!pasoActualCompleto && (
-                    <span aria-hidden="true">🔒 </span>
-                  )}
                   {esUltimoPaso ? 'Finalizar receta' : 'Siguiente paso →'}
                 </button>
               </nav>
